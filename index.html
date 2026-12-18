@@ -34,7 +34,7 @@ h1{font-size:22px}h2{font-size:17px;margin:20px 0 4px}h3{font-size:15px;margin:1
 
 .prow{display:flex;gap:10px;align-items:flex-start}
 .prow>a{flex:1;min-width:0}
-.prow.done>a b{text-decoration:line-through;opacity:.6}
+.prow.done>a b{text-decoration:line-through;opacity:.6}.prow>a.card{border-inline-start:3px solid var(--pri)}.prow.done>a.card{border-inline-start-color:var(--line);background:var(--bg)}.pstar{color:var(--pri);margin-inline-end:7px;font-size:13px;vertical-align:1px;letter-spacing:0}.prow.done .pstar{color:var(--mute)}
 .tickwrap{display:flex;align-items:center;padding-top:14px}
 .tick{width:20px;height:20px;accent-color:var(--pri);cursor:pointer}
 .pbar{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0}
@@ -49,8 +49,8 @@ h1{font-size:22px}h2{font-size:17px;margin:20px 0 4px}h3{font-size:15px;margin:1
 .engrow input{flex:1 1 100%;min-width:0;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
 .engrow button{font-size:13px;padding:8px 10px}
 .dd{position:relative;margin:10px 0 10px}
-.ddbtn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:right;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer}
-.ddbtn .ddcar{color:var(--mute);font-size:12px;line-height:1}
+.ddbtn{display:flex;align-items:center;gap:10px;width:100%;text-align:start;font:inherit;font-size:15px;padding:11px 12px;border:2px solid var(--pri);border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.05)}.ddbtn:hover{background:var(--bg)}.ddlab{font-size:12px;font-weight:700;color:var(--pri);border:1px solid var(--pri);border-radius:7px;padding:1px 8px;white-space:nowrap}.ddcur{flex:1;min-width:0;font-size:16px;font-weight:700;text-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ddbtn .ddcar{color:var(--on);background:var(--pri);border-radius:7px;width:22px;height:22px;display:grid;place-items:center;font-size:11px;line-height:1;flex:none}
 .ddcur{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ddpanel{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:8px}
 .ddq{width:100%;font:inherit;font-size:14px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
@@ -163,7 +163,7 @@ const ul=a=>`<ul>${(a||[]).map(x=>`<li>${x}</li>`).join("")}</ul>`,sec=(h,b)=>`<
 const bd=s=>{const t=T[lang],n=L(s.checkNote)||"";return s.check=="official"?`<div class="box ok">${t.o}. ${n}</div>`:s.check=="secondary"?`<div class="box warn">${t.s}. ${n}</div>`:`<div class="box bad">${t.u}. ${n}</div>`};
 const dot=s=>s.check=="official"?"✓":s.check=="secondary"?"~":"!";
 const sc=s=>lk(s.id,`<b>${s.id}</b><span class="tag">${dot(s)}</span><div class="mute">${L(s.title)}</div>`);
-const pc=p=>{const d=doneSet.has(p.id);return '<div class="prow'+(d?' done':'')+'">'+'<label class="tickwrap" title="'+T[lang].tick+'"><input type="checkbox" class="tick" data-p="'+p.id+'"'+(d?' checked':'')+' aria-label="'+T[lang].tick+'"></label>'+lk(p.id,'<b>'+L(p.name)+'</b><div class="mute">'+p.id+' · '+p.assertions.map(a=>a.a).join(' ')+'</div>')+'</div>'};
+const pc=p=>{const d=doneSet.has(p.id);return '<div class="prow'+(d?' done':'')+'">'+'<label class="tickwrap" title="'+T[lang].tick+'"><input type="checkbox" class="tick" data-p="'+p.id+'"'+(d?' checked':'')+' aria-label="'+T[lang].tick+'"></label>'+lk(p.id,'<b><span class="pstar">'+(d?'\u2713':'\u2605')+'</span>'+L(p.name)+'</b><div class="mute">'+p.id+' \u00b7 '+p.assertions.map(a=>a.a).join(' ')+'</div>')+'</div>'};
 const byId=id=>D.S.find(s=>s.id==id);
 const LINK=id=>D.P.filter(x=>x.isa.includes(id)||x.ifrs.includes(id));
 function refChips(p){const t=T[lang];return [...p.isa,...p.ifrs].map(r=>{const s=byId(r);if(!s)return `<span class="chip mute">${r} (${t.soon})</span>`;const as=p.assertions||[];const m=s.assertions?s.assertions.filter(x=>as.some(y=>y.a===x.a)).map(x=>x.a):[];const tag=s.assertions&&!AUD(s)?(m.length?` · ${m.join(" ")}`:` · ${t.noMatch}`):"";return lk(r,`${r}<span class="mute">${tag}</span>`,"chip")}).join(" ")}
@@ -185,7 +185,7 @@ function render(){
  else if(tab=="A")h=Object.keys(A).filter(USED).map(k=>lk("as:"+k,`<b>${A[k][lang=="ar"?0:1]} (${k})</b><div class="mute">${A[k][lang=="ar"?2:3]}</div>`)).join("");
  else if(tab=="S"){const g=[...new Set(D.S.map(x=>x.group))];h=`<div>${["all",...g].map(x=>`<button data-g="${x}" aria-pressed="${grp==x}">${x=="all"?t.all:x}</button>`).join("")}</div>`+D.S.filter(x=>grp=="all"||x.group==grp).map(sc).join("")}
  else{const pool=grp=='all'?D.P:D.P.filter(x=>x.sheet==grp);const dn=pool.filter(x=>doneSet.has(x.id)).length,tot=pool.length,pct=tot?Math.round(dn*100/tot):0;const shown=openOnly?pool.filter(x=>!doneSet.has(x.id)):pool;h=ddHtml(t)+addBtn(t)+'<div class="pbar"><div class="ptxt"><b>'+t.prog+': '+dn+' '+t.doneOf+' '+tot+' ('+pct+'%)</b>'+(grp=='all'?'':' · '+t.sheet+' '+sheetLbl(grp,sheetArea()))+'</div>'+'<div class="pfill"><i style="width:'+pct+'%"></i></div>'+'<div class="pctl"><button data-o="1" aria-pressed="'+openOnly+'">'+(openOnly?t.showAll:t.openOnly)+'</button>'+(grp=='all'?'':'<button data-clear="'+grp+'">'+t.clearSheet+'</button>')+'</div></div>'+(grp!='all'?pager("sh",grp):'')+shown.map(pc).join('')}
- if(openPanel)h=panelHtml()+h;$("m").innerHTML=h;if(tab=="P"&&ddOpen){const _q=$("ddq");if(_q){try{_q.focus({preventScroll:true})}catch(_){_q.focus()}ddFilter()}}const _v=$("ver");if(_v)_v.textContent="v3.5 · 2026-12-18 · "+(lang=="ar"?OWNER.ar:OWNER.en)+" · "+OWNER.email;$("eng").placeholder=t.engPh;$("exp").textContent=t.exportRep;if(!$("nw").dataset.armed)$("nw").textContent=t.newEng;if($("eng").value!==engName)$("eng").value=engName;$("prep").placeholder=t.prepPh;if($("prep").value!==prepName)$("prep").value=prepName;
+ if(openPanel)h=panelHtml()+h;$("m").innerHTML=h;if(tab=="P"&&ddOpen){const _q=$("ddq");if(_q){try{_q.focus({preventScroll:true})}catch(_){_q.focus()}ddFilter()}}const _v=$("ver");if(_v)_v.textContent="v3.7 · 2026-12-18 · "+(lang=="ar"?OWNER.ar:OWNER.en)+" · "+OWNER.email;$("eng").placeholder=t.engPh;$("exp").textContent=t.exportRep;if(!$("nw").dataset.armed)$("nw").textContent=t.newEng;if($("eng").value!==engName)$("eng").value=engName;$("prep").placeholder=t.prepPh;if($("prep").value!==prepName)$("prep").value=prepName;
 }
 
 function sheetList(){return [...new Set(D.P.map(x=>x.sheet))].sort()}
@@ -200,7 +200,7 @@ function ddHtml(t){const A2=sheetAreaBoth(),SA={};Object.keys(A2).forEach(functi
  let rows='<button type="button" class="ddrow'+(grp=="all"?" on":"")+'" data-dd="all" role="option" aria-selected="'+(grp=="all")+'" data-s="'+escA(norm(t.all+" all"))+'">'+esc(t.all)+'</button>';
  sheetList().forEach(function(k){const nm=A2[k]?(A2[k][lang]||A2[k].ar||""):"";
   rows+='<button type="button" class="ddrow'+(grp==k?" on":"")+'" data-dd="'+escA(k)+'" role="option" aria-selected="'+(grp==k)+'" data-s="'+escA(norm(nm+" "+(A2[k]?A2[k].en:"")+" "+k))+'">'+sheetLbl(k,SA)+'</button>'});
- return '<div class="dd" id="dd"><button type="button" class="ddbtn" id="ddbtn" aria-haspopup="listbox" aria-expanded="'+(ddOpen?"true":"false")+'"><span class="ddcur">'+cur+'</span><span class="ddcar">\u25be</span></button>'+
+ return '<div class="dd" id="dd"><button type="button" class="ddbtn" id="ddbtn" aria-haspopup="listbox" aria-expanded="'+(ddOpen?"true":"false")+'"><span class="ddlab">'+esc(t.sheet)+'</span><span class="ddcur">'+cur+'</span><span class="ddcar">\u25be</span></button>'+
   (ddOpen?'<div class="ddpanel"><input id="ddq" class="ddq" type="search" autocomplete="off" placeholder="'+escA(t.ddPh)+'" value="'+escA(ddQ)+'"><div class="ddlist" id="ddlist" role="listbox">'+rows+'</div></div>':"")+'</div>'}
 function ddRows(){return [...document.querySelectorAll("#ddlist .ddrow")]}
 function ddVisible(){return ddRows().filter(function(r){return r.style.display!="none"})}
@@ -293,7 +293,7 @@ function buildReport(){
  const tot=[...m.values()].reduce((a,x)=>({t:a.t+x.t,d:a.d+x.d}),{t:0,d:0});
  const pct=tot.t?Math.round(tot.d*100/tot.t):0;
  const eng=(engName||"").trim()||"—",prep=(prepName||"").trim()||"—";
- const stamp=nowStamp(),ver="v3.5 · 2026-12-18",byName=(lang=="ar"?OWNER.ar:OWNER.en),byLbl=(lang=="ar"?"إعداد التطبيق":"App prepared by");
+ const stamp=nowStamp(),ver="v3.7 · 2026-12-18",byName=(lang=="ar"?OWNER.ar:OWNER.en),byLbl=(lang=="ar"?"إعداد التطبيق":"App prepared by");
  const blocks=[];
  blocks.push({html:'<div class="cover"><div class="ct">'+esc(t.repSub)+'</div>'+
   '<table class="kv"><tr><th>'+esc(t.repEng)+'</th><td><b>'+esc(eng)+'</b></td></tr>'+
