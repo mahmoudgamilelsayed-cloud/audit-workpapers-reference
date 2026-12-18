@@ -111,7 +111,7 @@ h1{font-size:22px}h2{font-size:17px;margin:20px 0 4px}h3{font-size:15px;margin:1
 .pager{display:flex;gap:6px;align-items:center;justify-content:center;margin:12px 0}
 .pager button{min-width:44px;padding:8px 10px;font-size:16px}
 .pager .pg{font-size:13px;color:var(--mute);min-width:70px;text-align:center}
-.obar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.obar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:8px 0}.sugbtn{font:inherit;font-size:14px;border:1px solid var(--pri);border-radius:8px;padding:5px 11px;display:inline-block;text-decoration:none;color:var(--pri);background:none;margin:2px 0}.sugbtn:hover{background:var(--pri);color:var(--on)}
 .progbtn{font-size:13px;padding:6px 12px}
 .opanel{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0;background:var(--card)}
 .orow{display:flex;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
@@ -185,7 +185,7 @@ function render(){
  else if(tab=="A")h=Object.keys(A).filter(USED).map(k=>lk("as:"+k,`<b>${A[k][lang=="ar"?0:1]} (${k})</b><div class="mute">${A[k][lang=="ar"?2:3]}</div>`)).join("");
  else if(tab=="S"){const g=[...new Set(D.S.map(x=>x.group))];h=`<div>${["all",...g].map(x=>`<button data-g="${x}" aria-pressed="${grp==x}">${x=="all"?t.all:x}</button>`).join("")}</div>`+D.S.filter(x=>grp=="all"||x.group==grp).map(sc).join("")}
  else{const pool=grp=='all'?D.P:D.P.filter(x=>x.sheet==grp);const dn=pool.filter(x=>doneSet.has(x.id)).length,tot=pool.length,pct=tot?Math.round(dn*100/tot):0;const shown=openOnly?pool.filter(x=>!doneSet.has(x.id)):pool;h=ddHtml(t)+addBtn(t)+'<div class="pbar"><div class="ptxt"><b>'+t.prog+': '+dn+' '+t.doneOf+' '+tot+' ('+pct+'%)</b>'+(grp=='all'?'':' · '+t.sheet+' '+sheetLbl(grp,sheetArea()))+'</div>'+'<div class="pfill"><i style="width:'+pct+'%"></i></div>'+'<div class="pctl"><button data-o="1" aria-pressed="'+openOnly+'">'+(openOnly?t.showAll:t.openOnly)+'</button>'+(grp=='all'?'':'<button data-clear="'+grp+'">'+t.clearSheet+'</button>')+'</div></div>'+(grp!='all'?pager("sh",grp):'')+shown.map(pc).join('')}
- if(openPanel)h=panelHtml()+h;$("m").innerHTML=h;if(tab=="P"&&ddOpen){const _q=$("ddq");if(_q){try{_q.focus({preventScroll:true})}catch(_){_q.focus()}ddFilter()}}const _v=$("ver");if(_v)_v.textContent="v3.9 · 2026-12-18 · "+OWNER.email;$("eng").placeholder=t.engPh;$("exp").textContent=t.exportRep;if(!$("nw").dataset.armed)$("nw").textContent=t.newEng;if($("eng").value!==engName)$("eng").value=engName;$("prep").placeholder=t.prepPh;if($("prep").value!==prepName)$("prep").value=prepName;
+ if(openPanel)h=panelHtml()+h;$("m").innerHTML=h;if(tab=="P"&&ddOpen){const _q=$("ddq");if(_q){try{_q.focus({preventScroll:true})}catch(_){_q.focus()}ddFilter()}}const _v=$("ver");if(_v)_v.textContent="v3.10 · 2026-12-18 · "+OWNER.email;$("eng").placeholder=t.engPh;$("exp").textContent=t.exportRep;if(!$("nw").dataset.armed)$("nw").textContent=t.newEng;if($("eng").value!==engName)$("eng").value=engName;$("prep").placeholder=t.prepPh;if($("prep").value!==prepName)$("prep").value=prepName;
 }
 
 function sheetList(){return [...new Set(D.P.map(x=>x.sheet))].sort()}
@@ -293,7 +293,7 @@ function buildReport(){
  const tot=[...m.values()].reduce((a,x)=>({t:a.t+x.t,d:a.d+x.d}),{t:0,d:0});
  const pct=tot.t?Math.round(tot.d*100/tot.t):0;
  const eng=(engName||"").trim()||"—",prep=(prepName||"").trim()||"—";
- const stamp=nowStamp(),ver="v3.9 · 2026-12-18",byName="",byLbl=(lang=="ar"?"إعداد التطبيق":"App prepared by");
+ const stamp=nowStamp(),ver="v3.10 · 2026-12-18",byName="",byLbl=(lang=="ar"?"إعداد التطبيق":"App prepared by");
  const blocks=[];
  blocks.push({html:'<div class="cover"><div class="ct">'+esc(t.repSub)+'</div>'+
   '<table class="kv"><tr><th>'+esc(t.repEng)+'</th><td><b>'+esc(eng)+'</b></td></tr>'+
@@ -352,8 +352,8 @@ $("m").addEventListener("keydown",e=>{if(e.target.id!="ddq")return;
 document.addEventListener("click",e=>{if(!ddOpen)return;if(e.target.closest("#dd"))return;ddOpen=false;ddQ="";ddIdx=0;render()});
 onhashchange=()=>{$("q").value="";render();scrollTo(0,0)};
 /* ===== v2.7 additions ===== */
-const T2={ar:{openBtn:"المفتوح",openTitle:"البنود المفتوحة",inProg:"قيد العمل",markProg:"علّم كقيد العمل",unmarkProg:"شيل من قيد العمل",recent:"آخر ما فتحت",clearAll:"مسح الكل",jump:"افتح",noneOpen:"مفيش بنود مفتوحة لحد الآن.",prev:"السابق",next:"التالي",first:"الأول",last:"الأخير",of:"من",newProc:"+ إجراء جديد",addTitle:"إضافة إجراء",fName:"اسم الإجراء",fNameEn:"الاسم بالإنجليزي (اختياري)",fText:"نص الاختبار",fSteps:"خطوات التنفيذ (سطر لكل خطوة)",fEvidence:"أدلة الإثبات",fAsr:"التأكيدات",fStd:"المعايير المرتبطة",fSheet:"الشيت",save:"حفظ الإجراء",cancel:"إلغاء",fFilter:"ابحث في المعايير",del:"حذف الإجراء",delConfirm:"اضغط تاني للتأكيد",needName:"اكتب اسم الإجراء الأول",customTag:"مضاف",sheetCustom:"إجراءات مضافة",stdOf:"معيار",procOf:"إجراء",sheetOf:"شيت",remove:"مسح"},
-en:{openBtn:"Open",openTitle:"Open items",inProg:"In progress",markProg:"Mark in progress",unmarkProg:"Remove from in progress",recent:"Recently opened",clearAll:"Clear all",jump:"Open",noneOpen:"Nothing open yet.",prev:"Previous",next:"Next",first:"First",last:"Last",of:"of",newProc:"+ New procedure",addTitle:"Add a procedure",fName:"Procedure name",fNameEn:"English name (optional)",fText:"Test wording",fSteps:"How to perform (one step per line)",fEvidence:"Evidence",fAsr:"Assertions",fStd:"Linked standards",fSheet:"Sheet",save:"Save procedure",cancel:"Cancel",fFilter:"Filter standards",del:"Delete procedure",delConfirm:"Tap again to confirm",needName:"Enter a procedure name first",customTag:"custom",sheetCustom:"Custom procedures",stdOf:"standard",procOf:"procedure",sheetOf:"sheet",remove:"Remove"}};
+const T2={ar:{openBtn:"المفتوح",openTitle:"البنود المفتوحة",inProg:"قيد العمل",markProg:"علّم كقيد العمل",unmarkProg:"شيل من قيد العمل",recent:"آخر ما فتحت",clearAll:"مسح الكل",jump:"افتح",noneOpen:"مفيش بنود مفتوحة لحد الآن.",prev:"السابق",next:"التالي",first:"الأول",last:"الأخير",of:"من",newProc:"+ إجراء جديد",sugg:"اقترح إجراء",addTitle:"إضافة إجراء",fName:"اسم الإجراء",fNameEn:"الاسم بالإنجليزي (اختياري)",fText:"نص الاختبار",fSteps:"خطوات التنفيذ (سطر لكل خطوة)",fEvidence:"أدلة الإثبات",fAsr:"التأكيدات",fStd:"المعايير المرتبطة",fSheet:"الشيت",save:"حفظ الإجراء",cancel:"إلغاء",fFilter:"ابحث في المعايير",del:"حذف الإجراء",delConfirm:"اضغط تاني للتأكيد",needName:"اكتب اسم الإجراء الأول",customTag:"مضاف",sheetCustom:"إجراءات مضافة",stdOf:"معيار",procOf:"إجراء",sheetOf:"شيت",remove:"مسح"},
+en:{openBtn:"Open",openTitle:"Open items",inProg:"In progress",markProg:"Mark in progress",unmarkProg:"Remove from in progress",recent:"Recently opened",clearAll:"Clear all",jump:"Open",noneOpen:"Nothing open yet.",prev:"Previous",next:"Next",first:"First",last:"Last",of:"of",newProc:"+ New procedure",sugg:"Suggest a procedure",addTitle:"Add a procedure",fName:"Procedure name",fNameEn:"English name (optional)",fText:"Test wording",fSteps:"How to perform (one step per line)",fEvidence:"Evidence",fAsr:"Assertions",fStd:"Linked standards",fSheet:"Sheet",save:"Save procedure",cancel:"Cancel",fFilter:"Filter standards",del:"Delete procedure",delConfirm:"Tap again to confirm",needName:"Enter a procedure name first",customTag:"custom",sheetCustom:"Custom procedures",stdOf:"standard",procOf:"procedure",sheetOf:"sheet",remove:"Remove"}};
 Object.keys(T2.ar).forEach(k=>{T.ar[k]=T2.ar[k];T.en[k]=T2.en[k]});
 const RKEY="ifrs-isa-recent-v1",PKEY="ifrs-isa-prog-v1",CKEY="ifrs-isa-custom-v1",SKEY="ifrs-isa-sheet-v1";
 let openPanel=false,formOpen=false;
@@ -396,7 +396,8 @@ function progBtn(id){const t=T[lang],on=PROG.has(id);
   return '<div class="obar"><button type="button" class="progbtn" data-prog="'+escA(id)+'" aria-pressed="'+on+'">'+(on?t.unmarkProg:t.markProg)+'</button></div>'}
 function delBtn(p){if(!p.custom)return "";
   return '<div class="obar"><button type="button" class="progbtn" data-del="'+escA(p.id)+'">'+T[lang].del+'</button></div>'}
-function addBtn(t){return '<div class="obar"><button type="button" class="pbtn" data-add="1">'+t.newProc+'</button></div>'}
+const FORMURL="https://docs.google.com/forms/d/e/1FAIpQLSfsJkuH3SmEoW2heOq5C5AN05DYzkev_bFC_sOjEe4-x-9Ntw/viewform";
+function addBtn(t){return '<div class="obar"><button type="button" class="pbtn" data-add="1">'+t.newProc+'</button>'+'<a class="sugbtn" href="'+FORMURL+'" target="_blank" rel="noopener">'+t.sugg+'</a></div>'}
 function ago(ts){const d=Math.round((Date.now()-ts)/60000);
   if(d<1)return lang=="ar"?"الآن":"now";
   if(d<60)return lang=="ar"?("من "+d+" دقيقة"):(d+" min ago");
