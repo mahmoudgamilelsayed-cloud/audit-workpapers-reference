@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
   IFRS & ISA reference app
-  (c) 2026 Mahmoud Gamil Elsayed Hassan. All rights reserved.
+  (c) 2026. All rights reserved.
   Contact: mahmoudgamil.elsayed@gmail.com
 -->
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -185,7 +185,7 @@ function render(){
  else if(tab=="A")h=Object.keys(A).filter(USED).map(k=>lk("as:"+k,`<b>${A[k][lang=="ar"?0:1]} (${k})</b><div class="mute">${A[k][lang=="ar"?2:3]}</div>`)).join("");
  else if(tab=="S"){const g=[...new Set(D.S.map(x=>x.group))];h=`<div>${["all",...g].map(x=>`<button data-g="${x}" aria-pressed="${grp==x}">${x=="all"?t.all:x}</button>`).join("")}</div>`+D.S.filter(x=>grp=="all"||x.group==grp).map(sc).join("")}
  else{const pool=grp=='all'?D.P:D.P.filter(x=>x.sheet==grp);const dn=pool.filter(x=>doneSet.has(x.id)).length,tot=pool.length,pct=tot?Math.round(dn*100/tot):0;const shown=openOnly?pool.filter(x=>!doneSet.has(x.id)):pool;h=ddHtml(t)+addBtn(t)+'<div class="pbar"><div class="ptxt"><b>'+t.prog+': '+dn+' '+t.doneOf+' '+tot+' ('+pct+'%)</b>'+(grp=='all'?'':' · '+t.sheet+' '+sheetLbl(grp,sheetArea()))+'</div>'+'<div class="pfill"><i style="width:'+pct+'%"></i></div>'+'<div class="pctl"><button data-o="1" aria-pressed="'+openOnly+'">'+(openOnly?t.showAll:t.openOnly)+'</button>'+(grp=='all'?'':'<button data-clear="'+grp+'">'+t.clearSheet+'</button>')+'</div></div>'+(grp!='all'?pager("sh",grp):'')+shown.map(pc).join('')}
- if(openPanel)h=panelHtml()+h;$("m").innerHTML=h;if(tab=="P"&&ddOpen){const _q=$("ddq");if(_q){try{_q.focus({preventScroll:true})}catch(_){_q.focus()}ddFilter()}}const _v=$("ver");if(_v)_v.textContent="v3.8 · 2026-12-18 · "+OWNER.email;$("eng").placeholder=t.engPh;$("exp").textContent=t.exportRep;if(!$("nw").dataset.armed)$("nw").textContent=t.newEng;if($("eng").value!==engName)$("eng").value=engName;$("prep").placeholder=t.prepPh;if($("prep").value!==prepName)$("prep").value=prepName;
+ if(openPanel)h=panelHtml()+h;$("m").innerHTML=h;if(tab=="P"&&ddOpen){const _q=$("ddq");if(_q){try{_q.focus({preventScroll:true})}catch(_){_q.focus()}ddFilter()}}const _v=$("ver");if(_v)_v.textContent="v3.9 · 2026-12-18 · "+OWNER.email;$("eng").placeholder=t.engPh;$("exp").textContent=t.exportRep;if(!$("nw").dataset.armed)$("nw").textContent=t.newEng;if($("eng").value!==engName)$("eng").value=engName;$("prep").placeholder=t.prepPh;if($("prep").value!==prepName)$("prep").value=prepName;
 }
 
 function sheetList(){return [...new Set(D.P.map(x=>x.sheet))].sort()}
@@ -293,7 +293,7 @@ function buildReport(){
  const tot=[...m.values()].reduce((a,x)=>({t:a.t+x.t,d:a.d+x.d}),{t:0,d:0});
  const pct=tot.t?Math.round(tot.d*100/tot.t):0;
  const eng=(engName||"").trim()||"—",prep=(prepName||"").trim()||"—";
- const stamp=nowStamp(),ver="v3.8 · 2026-12-18",byName="",byLbl=(lang=="ar"?"إعداد التطبيق":"App prepared by");
+ const stamp=nowStamp(),ver="v3.9 · 2026-12-18",byName="",byLbl=(lang=="ar"?"إعداد التطبيق":"App prepared by");
  const blocks=[];
  blocks.push({html:'<div class="cover"><div class="ct">'+esc(t.repSub)+'</div>'+
   '<table class="kv"><tr><th>'+esc(t.repEng)+'</th><td><b>'+esc(eng)+'</b></td></tr>'+
