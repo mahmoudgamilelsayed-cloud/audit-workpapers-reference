@@ -138,7 +138,7 @@ const D={"S":[{"id":"IFRS 1","group":"IFRS","title":{"ar":"التطبيق لأو
 let lang="ar",tab="S",grp="all";
 const A={OCC:["الحدوث","Occurrence","العملية حدثت فعلاً وتخص المنشأة","The transaction really happened and belongs to the entity"],COM:["الاكتمال","Completeness","كل ما يجب تسجيله سُجّل","Everything that should be recorded is recorded"],ACC:["الدقة","Accuracy","المبالغ مسجلة بالقيمة الصحيحة","Amounts are recorded correctly"],CUT:["القطع","Cut-off","العملية سُجلت في الفترة الصحيحة","Recorded in the right period"],CLA:["التبويب","Classification","مسجلة في الحساب الصحيح","Recorded in the right account"],EXI:["الوجود","Existence","الأصل أو الالتزام موجود في تاريخ القوائم","The asset or liability exists at the date"],RO:["الحقوق والالتزامات","Rights and obligations","الأصل حق للمنشأة والالتزام عليها","The entity holds the rights and owes the obligations"],VAL:["التقييم","Valuation","الرصيد بقيمته الصحيحة بعد التقديرات","Balance carried at the right value"],PRE:["العرض والإفصاح","Presentation","العرض والإفصاح سليمان ومكتملان","Presentation and disclosure are right and complete"],EVD:["كفاية الأدلة وملاءمتها","Sufficiency of evidence","الأدلة كافية وملاءمة ومن مصدر موثوق، ومقيَّمة قبل الاستنتاج","Evidence is enough, appropriate and reliable enough to support the conclusion"],DOC:["التوثيق","Documentation","الملف يوضح ما تم ومن قام به ومتى، ويكفي أن يفهمه مراجع خبير","The file shows what was done, by whom and when, enough for an experienced auditor to follow"],RSK:["تقييم المخاطر","Risk assessment","المخاطر محددة على مستوى القوائم وعلى مستوى التأكيدات بناء على فهم حقيقي للمنشأة","Risks are identified at statement and assertion level from a real understanding of the entity"],RSP:["الاستجابة للمخاطر","Response to risks","طبيعة الإجراءات وتوقيتها ومداها تستجيب للمخاطر المحددة فعلاً","The procedures' nature, timing and extent answer the risks actually assessed"],JUD:["الحكم المهني والموضوعية والاستقلال","Judgement, objectivity and independence","الحكم مبني على الأدلة، والتقديرات والتحيزات قُيِّمت بلا تحيز ولا مصلحة","Judgement rests on evidence, with estimates and bias assessed free of self-interest"],GOV:["التواصل مع الحوكمة","Governance communication","كل ما يجب أن يعرفه المسؤولون عن الحوكمة والإدارة وصل إليهم في وقته","Everything those charged with governance and management must know reached them, on time"],CMP:["الالتزام بالمعيار","Compliance with the standard","تقرير المراجع لا يستوفي ما يطلبه المعيار","The report does not meet what the standard requires"],ENG:["قبول واستمرار الارتباط وموارده","Acceptance, continuance and resources","قبول العميل والاستمرار معه والموارد المخصصة للارتباط مبنية على تقييم موثق","Taking on and keeping the client, and the resources assigned to the engagement, rest on a documented assessment"],MAT:["الأهمية النسبية","Materiality","مستوى الأهمية مناسب ومستخدم في تصميم العمل وتقييم الأخطاء","The materiality level is right and is used to design the work and evaluate misstatements"],REV:["المراجعة والإشراف","Review and supervision","العمل اتوجه وأُشرف عليه ورُوجع قبل الإصدار، ومراجعة الجودة تمت في وقتها","The work was directed, supervised and reviewed before issue, and quality review happened on time"]};const AUD=s=>s.group=="ISA"||s.group=="ISQM";const USED=k=>D.S.some(s=>(s.assertions||[]).some(a=>a.a==k))||D.P.some(p=>(p.assertions||[]).some(a=>a.a==k));
 const LSKEY="ifrs-isa-done-v1";
-const OWNER={ar:"Mahmoud Gamil Elsayed Hassan",en:"Mahmoud Gamil Elsayed Hassan",email:"mahmoudgamil.elsayed@gmail.com"};
+const OWNER={ar:"",en:"",email:"mahmoudgamil.elsayed@gmail.com"};
 let doneSet=new Set();
 try{const raw=localStorage.getItem(LSKEY);if(raw){const a=JSON.parse(raw);if(Array.isArray(a))doneSet=new Set(a)}}catch(e){}
 let openOnly=false;
@@ -149,7 +149,7 @@ try{engName=localStorage.getItem(ENGKEY)||""}catch(e){}
 const PREPKEY="ifrs-isa-prep-v1";
 let prepName="";
 try{prepName=localStorage.getItem(PREPKEY)||""}catch(e){}
-if(!prepName)prepName="Mahmoud Gamil";
+
 function saveDone(){try{localStorage.setItem(LSKEY,JSON.stringify([...doneSet]))}catch(e){}}
 function setDone(id,on){if(on)doneSet.add(id);else doneSet.delete(id);saveDone()}
 const T={ar:{S:"المعايير",P:"الإجراءات",A:"التأكيدات",other:"English",ph:"ابحث بالكلمة أو رقم المعيار أو الإجراء",none:"لا توجد نتائج",eff:"السريان",stat:"الحالة",src:"الصفحة الرسمية (تحتاج إنترنت)",goal:"نص الاختبار",steps:"كيف تنفذه",evidence:"أدلة الإثبات",asr:"التأكيدات التي يغطيها، وماذا يحدث لو لم ينفذ",refs:"المعايير المرتبطة",linked:"الإجراءات المرتبطة",soon:"لم يُضف بعد",letters:"حروف الشيت الأصلية",all:"الكل",o:"تم التحقق من مصدر رسمي",s:"تم التحقق من مصدر ثانوي فقط",u:"لم يتم التحقق: راجع المصدر الرسمي قبل الاعتماد",note:"ملاحظة على الشيت",cov:"التأكيدات والإجراءات المرتبطة",gap:"لا يوجد إجراء في الشيت يغطي هذا التأكيد",noMatch:"بدون تأكيد مطابق",asStd:"معايير هذا التأكيد يختبرها",asProcs:"إجراءات تغطي هذا التأكيد",pc:"إجراء",done:"تم",tick:"تم التنفيذ",prog:"التقدم",doneOf:"من",openOnly:"المتبقي فقط",showAll:"كل الإجراءات",clearSheet:"مسح علامات هذا الشيت",sheet:"الشيت",ver:"الإصدار",eng:"الارتباط",engPh:"اسم الشركة أو الارتباط",repTitle:"تقرير الارتباط",date:"التاريخ",totals:"الإجماليات",doneProcs:"الإجراءات المنفذة",noneDone:"لم يُعلَّم أي إجراء بعد",asrShort:"التأكيدات",exportRep:"تصدير التقرير",newEng:"ارتباط جديد",newEngConfirm:"اضغط للتأكيد",prep:"إعداد",prepPh:"الاسم والوظيفة",repSub:"ملخص تنفيذ إجراءات المراجعة",repEng:"الارتباط",repDate:"التاريخ",repVer:"إصدار التطبيق",thSheet:"الشيت",thTotal:"الإجمالي",thDone:"منفذ",thRemain:"متبقٍ",thPct:"النسبة",thId:"#",thProc:"الإجراء",thAsr:"التأكيدات",thRefs:"المعايير",thStatus:"الحالة",stDone:"منفذ",stTodo:"غير منفذ",full:"مكتمل",partial:"جزئي",sigPrep:"إعداد",sigRev:"مراجعة",sigDate:"التاريخ",page:"صفحة",ofPages:"من",noneInScope:"لا توجد شيتات منفذة بعد.",ddPh:"ابحث بالاسم أو الكود",ddAll:"كل الشيتات",repNote:"يعرض هذا التقرير الإجراءات المنفذة فقط في الشيتات التي بدأ العمل عليها؛ وعدد الإجراءات المتبقية في جدول الإجماليات."},
@@ -185,7 +185,7 @@ function render(){
  else if(tab=="A")h=Object.keys(A).filter(USED).map(k=>lk("as:"+k,`<b>${A[k][lang=="ar"?0:1]} (${k})</b><div class="mute">${A[k][lang=="ar"?2:3]}</div>`)).join("");
  else if(tab=="S"){const g=[...new Set(D.S.map(x=>x.group))];h=`<div>${["all",...g].map(x=>`<button data-g="${x}" aria-pressed="${grp==x}">${x=="all"?t.all:x}</button>`).join("")}</div>`+D.S.filter(x=>grp=="all"||x.group==grp).map(sc).join("")}
  else{const pool=grp=='all'?D.P:D.P.filter(x=>x.sheet==grp);const dn=pool.filter(x=>doneSet.has(x.id)).length,tot=pool.length,pct=tot?Math.round(dn*100/tot):0;const shown=openOnly?pool.filter(x=>!doneSet.has(x.id)):pool;h=ddHtml(t)+addBtn(t)+'<div class="pbar"><div class="ptxt"><b>'+t.prog+': '+dn+' '+t.doneOf+' '+tot+' ('+pct+'%)</b>'+(grp=='all'?'':' · '+t.sheet+' '+sheetLbl(grp,sheetArea()))+'</div>'+'<div class="pfill"><i style="width:'+pct+'%"></i></div>'+'<div class="pctl"><button data-o="1" aria-pressed="'+openOnly+'">'+(openOnly?t.showAll:t.openOnly)+'</button>'+(grp=='all'?'':'<button data-clear="'+grp+'">'+t.clearSheet+'</button>')+'</div></div>'+(grp!='all'?pager("sh",grp):'')+shown.map(pc).join('')}
- if(openPanel)h=panelHtml()+h;$("m").innerHTML=h;if(tab=="P"&&ddOpen){const _q=$("ddq");if(_q){try{_q.focus({preventScroll:true})}catch(_){_q.focus()}ddFilter()}}const _v=$("ver");if(_v)_v.textContent="v3.7 · 2026-12-18 · "+(lang=="ar"?OWNER.ar:OWNER.en)+" · "+OWNER.email;$("eng").placeholder=t.engPh;$("exp").textContent=t.exportRep;if(!$("nw").dataset.armed)$("nw").textContent=t.newEng;if($("eng").value!==engName)$("eng").value=engName;$("prep").placeholder=t.prepPh;if($("prep").value!==prepName)$("prep").value=prepName;
+ if(openPanel)h=panelHtml()+h;$("m").innerHTML=h;if(tab=="P"&&ddOpen){const _q=$("ddq");if(_q){try{_q.focus({preventScroll:true})}catch(_){_q.focus()}ddFilter()}}const _v=$("ver");if(_v)_v.textContent="v3.8 · 2026-12-18 · "+OWNER.email;$("eng").placeholder=t.engPh;$("exp").textContent=t.exportRep;if(!$("nw").dataset.armed)$("nw").textContent=t.newEng;if($("eng").value!==engName)$("eng").value=engName;$("prep").placeholder=t.prepPh;if($("prep").value!==prepName)$("prep").value=prepName;
 }
 
 function sheetList(){return [...new Set(D.P.map(x=>x.sheet))].sort()}
@@ -293,14 +293,14 @@ function buildReport(){
  const tot=[...m.values()].reduce((a,x)=>({t:a.t+x.t,d:a.d+x.d}),{t:0,d:0});
  const pct=tot.t?Math.round(tot.d*100/tot.t):0;
  const eng=(engName||"").trim()||"—",prep=(prepName||"").trim()||"—";
- const stamp=nowStamp(),ver="v3.7 · 2026-12-18",byName=(lang=="ar"?OWNER.ar:OWNER.en),byLbl=(lang=="ar"?"إعداد التطبيق":"App prepared by");
+ const stamp=nowStamp(),ver="v3.8 · 2026-12-18",byName="",byLbl=(lang=="ar"?"إعداد التطبيق":"App prepared by");
  const blocks=[];
  blocks.push({html:'<div class="cover"><div class="ct">'+esc(t.repSub)+'</div>'+
   '<table class="kv"><tr><th>'+esc(t.repEng)+'</th><td><b>'+esc(eng)+'</b></td></tr>'+
   '<tr><th>'+esc(t.repDate)+'</th><td>'+esc(stamp)+'</td></tr>'+
   '<tr><th>'+esc(t.prep)+'</th><td>'+esc(prep)+'</td></tr>'+
   '<tr><th>'+esc(t.repVer)+'</th><td>'+esc(ver)+'</td></tr>'+
-  '<tr><th>'+esc(byLbl)+'</th><td>'+esc(byName)+' · '+esc(OWNER.email)+'</td></tr></table>'+
+  '<tr><th>'+esc(byLbl)+'</th><td>'+esc(OWNER.email)+'</td></tr></table>'+
   '<p class="note">'+esc(t.repNote)+'</p></div>'});
  blocks.push({html:'<h2>'+esc(t.totals)+'</h2>'+sumTable(m,tot,pct,t,true,SA)});
  const keys=[...m.keys()].sort().filter(k=>D.P.some(p=>p.sheet==k&&doneSet.has(p.id)));
@@ -310,7 +310,7 @@ function buildReport(){
  blocks.push({html:'<div class="sig"><div class="sigpad"></div><div class="sigrow">'+[[t.sigPrep],[t.sigRev],[t.sigDate]].map(function(x){return '<div class="sigcell"><div class="sl">'+esc(x[0])+'</div><div class="sline"></div></div>'}).join('')+'</div></div>'});
  const pages=paginate(blocks,925,t);
  let out="";
- pages.forEach((pg,i)=>{out+='<div class="page"><div class="phead"><span>'+esc(eng)+'</span><span>'+esc(t.repSub)+'</span></div><div class="pbody">'+pg.map(b=>b.html).join("")+'</div><div class="pfoot"><span>'+esc(ver)+' · '+esc(byName)+'</span><span>'+esc(t.page)+' '+(i+1)+' '+esc(t.ofPages)+' '+pages.length+'</span></div></div>'});
+ pages.forEach((pg,i)=>{out+='<div class="page"><div class="phead"><span>'+esc(eng)+'</span><span>'+esc(t.repSub)+'</span></div><div class="pbody">'+pg.map(b=>b.html).join("")+'</div><div class="pfoot"><span>'+esc(ver)+'</span><span>'+esc(t.page)+' '+(i+1)+' '+esc(t.ofPages)+' '+pages.length+'</span></div></div>'});
  $("rep").innerHTML=out;
 }
 function doExport(){
