@@ -216,13 +216,13 @@ header{padding:var(--g) 0}
 .tbar #q{flex:1;min-width:0;height:44px;padding:0 12px;font-size:15px}
 .tbtns{display:flex;align-items:center;gap:var(--g);flex:none}
 .ibtn{position:relative;width:44px;height:44px;padding:0;margin:0;border:0;background:none;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;border-radius:10px;font-size:12px;font-weight:600}
-.ibtn::before{content:"";position:absolute;inset:6px;border:1px solid var(--line);border-radius:9px;background:var(--card)}
+.ibtn::before{content:"";position:absolute;inset:6px;z-index:-1;border:1px solid var(--line);border-radius:9px;background:var(--card)}
 .ibtn>*{position:relative}
 .ibtn svg{width:17px;height:17px;display:block;pointer-events:none}
 #tbtns #thm{width:44px;height:44px}
 #tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--g)}
 #tabs>button{position:relative;height:44px;padding:0 6px;margin:0;border:0;background:none;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;flex:none;font-size:12.5px}
-#tabs>button::before{content:"";position:absolute;inset:6px 0;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+#tabs>button::before{content:"";position:absolute;inset:6px 0;z-index:-1;border:1px solid var(--line);border-radius:8px;background:var(--card)}
 #tabs>button[aria-pressed=true]{background:none;color:var(--on)}
 #tabs>button[aria-pressed=true]::before{background:var(--pri);border-color:var(--pri)}
 #hmore{margin-top:var(--g);height:44px;padding:0 2px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;font-size:13px}
@@ -234,7 +234,7 @@ header{padding:var(--g) 0}
 .pbar .pfill{order:0;flex:1 1 auto;min-width:48px;height:6px;margin:0}
 .pbar .pctl{order:0;flex:none;display:flex;gap:6px;flex-wrap:nowrap;margin:0}
 .pbar .pctl>button{position:relative;height:44px;padding:0 8px;margin:0;border:0;background:none;color:var(--mute);font-size:11px;line-height:1.2;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
-.pbar .pctl>button::before{content:"";position:absolute;inset:6px 0;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.pbar .pctl>button::before{content:"";position:absolute;inset:6px 0;z-index:-1;border:1px solid var(--line);border-radius:8px;background:var(--card)}
 .pbar .pctl>button[aria-pressed=true]{background:none;color:var(--on)}
 .pbar .pctl>button[aria-pressed=true]::before{background:var(--pri);border-color:var(--pri)}
 </style><script>try{var _th=localStorage.getItem("ifrs-isa-theme-v1");if(_th=="dark"||_th=="light")document.documentElement.setAttribute("data-theme",_th)}catch(_){}</script></head><body>
