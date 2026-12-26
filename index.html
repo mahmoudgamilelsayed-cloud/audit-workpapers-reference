@@ -11,7 +11,7 @@
 :root[data-theme=dark]{color-scheme:dark;--sh:rgba(0,0,0,.6);--sh2:rgba(0,0,0,.35);--bg:#191919;--card:#242422;--ink:#eee;--mute:#a4a097;--line:#37352f;--pri:#a99bf5;--on:#191919;--warn:#3a331a;--ok:#1d3325;--bad:#3b2230}
 @media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--sh:rgba(0,0,0,.6);--sh2:rgba(0,0,0,.35);--bg:#191919;--card:#242422;--ink:#eee;--mute:#a4a097;--line:#37352f;--pri:#a99bf5;--on:#191919;--warn:#3a331a;--ok:#1d3325;--bad:#3b2230}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,"Noto Sans Arabic",sans-serif;padding:0 16px 40px;max-width:680px;margin-inline:auto}
-header{position:sticky;top:0;background:var(--bg);padding:12px 0;z-index:2}
+header{position:sticky;top:0;background:var(--bg);padding:12px 0;z-index:30}
 input{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
 nav{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}button,.chip{font:inherit;font-size:14px;border:1px solid var(--line);background:none;color:var(--ink);border-radius:8px;padding:5px 11px;text-decoration:none;display:inline-block;margin:2px 0}
 button[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:var(--on)}#lang{margin-inline-start:auto}
@@ -170,7 +170,7 @@ details.srcbox .box{margin-top:6px}
 /* v3.16: night mode toggle + sticky procedures toolbar */
 #thm{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;line-height:1}
 #thm svg{width:17px;height:17px;display:block;pointer-events:none}
-.ptools{position:sticky;top:var(--hdr,104px);z-index:1;background:var(--bg);padding:10px 0;margin:0 0 10px;box-shadow:0 10px 14px -12px var(--sh)}
+.ptools{position:sticky;top:var(--hdr,104px);z-index:10;background:var(--bg);padding:10px 0;margin:0 0 10px;box-shadow:0 10px 14px -12px var(--sh)}
 @media (max-width:560px){.ptools{padding:8px 0;margin:0 0 10px}}
 @media print{:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#fff;--card:#f6f5f4;--ink:#1a1a1a;--mute:#5d5b54;--line:#e5e3df;--pri:#5645d4;--on:#fff;--warn:#fef7d6;--ok:#d9f3e1;--bad:#fde0ec;--sh:rgba(0,0,0,.18);--sh2:rgba(0,0,0,.05)}.ptools{position:static;box-shadow:none;background:transparent}}
 /* ===== v3.17: mobile layout pass ===== */
@@ -272,7 +272,7 @@ function render(){
  else if(tab=="A")h=Object.keys(A).filter(USED).map(k=>lk("as:"+k,`<b>${A[k][lang=="ar"?0:1]} (${k})</b><div class="mute">${A[k][lang=="ar"?2:3]}</div>`)).join("");
  else if(tab=="S"){const g=[...new Set(D.S.map(x=>x.group))];h=`<div>${["all",...g].map(x=>`<button data-g="${x}" aria-pressed="${grp==x}">${x=="all"?t.all:x}</button>`).join("")}</div>`+D.S.filter(x=>grp=="all"||x.group==grp).map(sc).join("")}
  else{const pool=grp=='all'?D.P:D.P.filter(x=>x.sheet==grp);const dn=pool.filter(x=>doneSet.has(x.id)).length,tot=pool.length,pct=tot?Math.round(dn*100/tot):0;const shown=openOnly?pool.filter(x=>isOpen(x.id)):pool;if(grp=='all'){h='<div class="ptools">'+ddHtml(t)+'</div>'}else{h='<div class="ptools">'+ddHtml(t)+addBtn(t,'obar-desk')+'<div class="pbar"><div class="ptxt"><b>'+t.prog+': '+dn+' '+t.doneOf+' '+tot+' ('+pct+'%)</b> · '+t.sheet+' '+sheetLbl(grp,sheetArea())+'</div>'+'<div class="pfill"><i style="width:'+pct+'%"></i></div>'+'<div class="pctl"><button data-o="1" aria-pressed="'+openOnly+'">'+(openOnly?t.showAll:t.openOnly)+'</button>'+'<button data-clear="'+grp+'">'+t.clearSheet+'</button></div></div></div>'+addBtn(t,'obar-mob')+pager("sh",grp)+shown.map(pc).join('')}}
- if(openPanel)h=panelHtml()+h;if(notesPanel)h=notesHtml()+h;$("m").innerHTML=h;if(tab=="P"&&ddOpen){const _q=$("ddq");if(_q){try{_q.focus({preventScroll:true})}catch(_){_q.focus()}ddFilter()}}const _v=$("ver");if(_v)_v.textContent="v3.21 · 2026-12-26 · "+OWNER.email;$("eng").placeholder=t.engPh;$("exp").textContent=t.exportRep;if(!$("nw").dataset.armed)$("nw").textContent=t.newEng;if($("eng").value!==engName)$("eng").value=engName;$("prep").placeholder=t.prepPh;if($("prep").value!==prepName)$("prep").value=prepName;
+ if(openPanel)h=panelHtml()+h;if(notesPanel)h=notesHtml()+h;$("m").innerHTML=h;if(tab=="P"&&ddOpen){const _q=$("ddq");if(_q){try{_q.focus({preventScroll:true})}catch(_){_q.focus()}ddFilter()}}const _v=$("ver");if(_v)_v.textContent="v3.22 · 2026-12-26 · "+OWNER.email;$("eng").placeholder=t.engPh;$("exp").textContent=t.exportRep;if(!$("nw").dataset.armed)$("nw").textContent=t.newEng;if($("eng").value!==engName)$("eng").value=engName;$("prep").placeholder=t.prepPh;if($("prep").value!==prepName)$("prep").value=prepName;
 $("hmoreLab").textContent=t.eng;$("hmoreName").textContent=engName||"";syncHdrMore();
 setHdr();
 }
@@ -382,7 +382,7 @@ function buildReport(){
  const tot=[...m.values()].reduce((a,x)=>({t:a.t+x.t,d:a.d+x.d}),{t:0,d:0});
  const pct=tot.t?Math.round(tot.d*100/tot.t):0;
  const eng=(engName||"").trim()||"—",prep=(prepName||"").trim()||"—";
- const stamp=nowStamp(),ver="v3.21 · 2026-12-26",byName="",byLbl=(lang=="ar"?"إعداد التطبيق":"App prepared by");
+ const stamp=nowStamp(),ver="v3.22 · 2026-12-26",byName="",byLbl=(lang=="ar"?"إعداد التطبيق":"App prepared by");
  const blocks=[];
  blocks.push({html:'<div class="cover"><div class="ct">'+esc(t.repSub)+'</div>'+
   '<table class="kv"><tr><th>'+esc(t.repEng)+'</th><td><b>'+esc(eng)+'</b></td></tr>'+
@@ -633,6 +633,13 @@ function applyTheme(){const st=storedTheme(),r=document.documentElement;
  const b=document.getElementById("thm");if(b)b.outerHTML=thmBtn()}
 function setHdr(){const h=document.querySelector("header");
  if(h)document.documentElement.style.setProperty("--hdr",h.offsetHeight+"px")}
+(function(){const wire=function(){const h=document.querySelector("header");if(!h)return;
+ if(window.ResizeObserver)try{new ResizeObserver(setHdr).observe(h)}catch(e){}
+ addEventListener("resize",setHdr);addEventListener("orientationchange",setHdr);
+ if(window.visualViewport)try{visualViewport.addEventListener("resize",setHdr)}catch(e){}
+ if(document.fonts&&document.fonts.ready&&document.fonts.ready.then)document.fonts.ready.then(setHdr);
+ setHdr()};
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",wire);else wire()})()
 function toggleTheme(){try{localStorage.setItem(THEMEKEY,effTheme()=="dark"?"light":"dark")}catch(e){}applyTheme();setHdr()}
 try{const mq=matchMedia("(prefers-color-scheme:dark)");const onch=function(){if(!storedTheme()){applyTheme();setHdr()}};
  if(mq.addEventListener)mq.addEventListener("change",onch);else if(mq.addListener)mq.addListener(onch)}catch(e){}
