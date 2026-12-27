@@ -311,6 +311,22 @@ header{padding:var(--g) 0}
  .treefoot{margin-top:auto;padding:8px 4px 0;border-top:1px solid var(--line);font-size:11px;color:var(--mute);line-height:1.6}
 }
 @media screen and (min-width:1400px){ #m{padding-inline:56px} }
+/* ===== v3.35: engagement control - a real toggle at every width, panel anchored to the header ===== */
+#hmore{display:flex;align-items:center;gap:8px;text-align:start;cursor:pointer}
+.hmore-body{display:none}
+.hmore-body.open{display:block}
+#hmore .hmore-car{flex:none;color:var(--pri);font-size:15px;line-height:1;transition:transform .15s}
+#hmore[aria-expanded=true] .hmore-car{transform:rotate(180deg)}
+.treehdrow{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.treehdrow b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.treenew{flex:none;display:inline-flex;align-items:center;gap:3px;height:28px;padding:0 9px;border:1px solid var(--pri);border-radius:8px;background:var(--pri);color:var(--on);font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;line-height:1}
+.treenew:hover{filter:brightness(1.08)}
+.treenew .tnplus{font-size:14px;line-height:1}
+.tcar{width:16px;flex:none;color:var(--pri);font-size:15px;line-height:1;text-align:center}
+@media screen and (min-width:1100px){
+  header{position:relative}
+  #hmoreBody.open{position:absolute;top:100%;inset-inline-start:22px;width:min(430px,90vw);max-height:min(70vh,calc(100dvh - 84px));overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 34px rgba(0,0,0,.18);padding:12px;z-index:40}
+}
 </style><script>try{var _th=localStorage.getItem("ifrs-isa-theme-v1");if(_th=="dark"||_th=="light")document.documentElement.setAttribute("data-theme",_th)}catch(_){}</script></head><body>
 <header><div class="tbar"><input id="q" type="search"><div class="tbtns" id="tbtns"></div></div><nav id="tabs"></nav><button id="hmore" type="button" aria-expanded="false" aria-controls="hmoreBody"><span class="hmore-lab" id="hmoreLab"></span><span class="hmore-name" id="hmoreName"></span><span class="hmore-car" aria-hidden="true">▾</span></button><div class="hmore-body" id="hmoreBody"><div id="engsec"></div><div id="engrow" class="engrow"><button id="exp" type="button"></button></div><div id="bkprow" class="bkprow"><button id="bkp" type="button" data-bkp="1"></button><button id="rst" type="button" data-rst="1"></button><input id="bkpfile" type="file" accept="application/json,.json" hidden></div><p id="bkpmsg" class="engmsg bkpmsg" hidden></p><div id="bkpconfirm" hidden></div><div id="ver" class="ver"></div></div></header><div id="shell"><aside id="tree" aria-label="الشيتات والإجراءات"></aside><main id="m"></main></div><section id="rep" aria-hidden="true"></section>
 <script>
@@ -406,7 +422,7 @@ function render(){
  else if(tab=="A")h=Object.keys(A).filter(USED).map(k=>lk("as:"+k,`<b>${A[k][lang=="ar"?0:1]} (${k})</b><div class="mute">${A[k][lang=="ar"?2:3]}</div>`)).join("");
  else if(tab=="S"){const g=[...new Set(D.S.map(x=>x.group))];h=`<div>${["all",...g].map(x=>`<button data-g="${x}" aria-pressed="${grp==x}">${x=="all"?t.all:x}</button>`).join("")}</div>`+D.S.filter(x=>grp=="all"||x.group==grp).map(sc).join("")}
  else{const pool=grp=='all'?D.P:D.P.filter(x=>x.sheet==grp);const dn=pool.filter(x=>doneSet.has(x.id)).length,tot=pool.length,pct=tot?Math.round(dn*100/tot):0;const shown=openOnly?pool.filter(x=>isOpen(x.id)):pool;if(grp=='all'){h='<div class="ptools">'+ddHtml(t)+'</div>'}else{h='<div class="ptools">'+ddHtml(t)+addBtn(t,'obar-desk')+'<div class="pbar"><div class="ptxt"><b>'+dn+' '+t.doneOf+' '+tot+' ('+pct+'%)</b></div>'+'<div class="pfill"><i style="width:'+pct+'%"></i></div>'+'<div class="pctl"><button data-o="1" aria-pressed="'+openOnly+'">'+(openOnly?t.showAll:t.openOnly)+'</button>'+'<button data-clear="'+grp+'">'+t.clearSheet+'</button></div></div></div>'+addBtn(t,'obar-mob')+pager("sh",grp)+shown.map(pc).join('')}}
- if(openPanel)h=panelHtml()+h;if(notesPanel)h=notesHtml()+h;$("m").innerHTML=h;if(tab=="P"&&ddOpen){const _q=$("ddq");if(_q){try{_q.focus({preventScroll:true})}catch(_){_q.focus()}ddFilter()}}const _v=$("ver");if(_v)_v.textContent="v3.34 · 2026-12-26 · "+OWNER.email;$("exp").textContent=t.exportRep;bkpLabels();
+ if(openPanel)h=panelHtml()+h;if(notesPanel)h=notesHtml()+h;$("m").innerHTML=h;if(tab=="P"&&ddOpen){const _q=$("ddq");if(_q){try{_q.focus({preventScroll:true})}catch(_){_q.focus()}ddFilter()}}const _v=$("ver");if(_v)_v.textContent="v3.35 · 2026-12-27 · "+OWNER.email;$("exp").textContent=t.exportRep;bkpLabels();
 $("hmoreLab").textContent=t.eng;$("hmoreName").textContent=engLabel()+(engMeta()?" · "+engMeta():"")+(ENGS.list.length>1?"":"");if($("engsec"))$("engsec").innerHTML=engPanelHtml();syncHdrMore();
 setHdr();treeRender();
 }
@@ -649,7 +665,7 @@ function switchEng(id){
  if(!L.some(function(e){return e.id==id})||id==ENGS.active)return;
  savePay();ENGS.active=id;js(ENGSTORE,ENGS);loadPay();render();try{scrollTo(0,0)}catch(e){}
 }
-function focusEngN(){setTimeout(function(){const el=document.getElementById("engN");if(!el)return;try{el.focus({preventScroll:true})}catch(_){el.focus()}},30)}
+function focusEngN(){setTimeout(function(){const el=document.getElementById("engC");if(!el)return;try{el.focus({preventScroll:true})}catch(_){el.focus()}},30)}
 function saveEngForm(){
  const g=function(k){const el=document.getElementById(k);return el?String(el.value).trim():""};
  const c=g("engC");
@@ -690,7 +706,7 @@ document.addEventListener('click',function(e){
 const T4={ar:{bkp:"نسخة احتياطية",rst:"استعادة من نسخة",bkpMade:"تم إنشاء النسخة: {n} مفتاح. احفظ الملف على Drive أو أي مكان آمن.",bkpFail:"تعذر إنشاء النسخة على المتصفح ده.",rstInvalid:"الملف ده مش نسخة احتياطية صالحة. لم يتغير أي شيء.",rstEmpty:"الملف مفيهوش أي بيانات من التطبيق. لم يتغير أي شيء.",rstSummary:"الملف فيه {e} ارتباط و{n} مفتاح، اتصدّر في {d}، وإصدار التطبيق {v}.",rstWarn:"الاستعادة هتستبدل اللي محفوظ على الجهاز ده. أي ارتباط أو ملاحظة أو علامة مش موجود في الملف هتضيع.",rstConfirm:"تأكيد الاستعادة",rstCancel:"إلغاء",rstDone:"تمت الاستعادة. أعد فتح التطبيق لو البيانات مش ظاهرة.",noneEng:"بدون ارتباطات"},
 en:{bkp:"Backup",rst:"Restore",bkpMade:"Backup created: {n} keys. Keep the file in Drive or somewhere safe.",bkpFail:"Could not create the backup in this browser.",rstInvalid:"That file is not a valid backup. Nothing was changed.",rstEmpty:"The file has no app data. Nothing was changed.",rstSummary:"This file has {e} and {n} keys, exported {d}, app version {v}.",rstWarn:"Restoring replaces what is saved on this device. Anything not in the file will be lost.",rstConfirm:"Confirm restore",rstCancel:"Cancel",rstDone:"Restored. Reopen the app if the data does not show.",noneEng:"no engagements"}};
 Object.keys(T4.ar).forEach(k=>{T.ar[k]=T4.ar[k];T.en[k]=T4.en[k]});
-const APPVER="v3.34 · 2026-12-26",BKPFMT="ifrs-isa-backup";
+const APPVER="v3.35 · 2026-12-27",BKPFMT="ifrs-isa-backup";
 let pendingBkp=null;
 function bkpKeys(){const out=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf("ifrs-isa-")===0)out.push(k)}}catch(e){}return out.sort()}
 function buildBackup(){const keys={},list=bkpKeys();list.forEach(function(k){keys[k]=localStorage.getItem(k)});
@@ -752,7 +768,7 @@ function treeHtml(){
  const t=T[lang],curId=decodeURIComponent((location.hash||"").slice(1));
  const cur=D.P.filter(function(x){return x.id==curId})[0];
  if(cur&&cur.sheet)TREE.open.add(cur.sheet);
- let h='<div class="treehd"><b>'+esc(engLabel())+'</b><span class="treesub">'+esc([engMeta(),engAuditor()].filter(Boolean).join(" · "))+'</span></div>';
+ let h='<div class="treehd"><div class="treehdrow"><b>'+esc(engLabel())+'</b><button type="button" class="treenew" data-engnew="1" aria-label="'+escA(t.engNewTitle)+'" title="'+escA(t.engNewTitle)+'"><span class="tnplus" aria-hidden="true">+</span>'+esc(t.engNewTitle)+'</button></div><span class="treesub">'+esc([engMeta(),engAuditor()].filter(Boolean).join(" · "))+'</span></div>';
  h+='<div class="treetools"><button type="button" data-treeall="1">'+esc(t.treeAll)+'</button><button type="button" data-treenone="1">'+esc(t.treeNone)+'</button></div>';
  h+='<div class="treebody">';
  sheetList().forEach(function(sh){
@@ -962,6 +978,22 @@ let hdrOpen=false;
 function syncHdrMore(){const b=document.getElementById("hmore"),p=document.getElementById("hmoreBody");if(!b||!p)return;b.setAttribute("aria-expanded",hdrOpen?"true":"false");if(hdrOpen)p.classList.add("open");else p.classList.remove("open")}
 function toggleHdrMore(){hdrOpen=!hdrOpen;syncHdrMore();setHdr()}
 (function(){const b=document.getElementById("hmore");if(b)b.onclick=toggleHdrMore})();
+/* ===== v3.35: open the panel for a "new engagement" action started outside it, and let it close ===== */
+document.addEventListener("click",function(e){
+ if(!e.target.closest("[data-engnew]"))return;
+ if(hdrOpen)return;
+ hdrOpen=true;syncHdrMore();
+},true);
+document.addEventListener("click",function(e){
+ if(!hdrOpen)return;
+ if(e.target.isConnected&&(e.target.closest("#hmore")||e.target.closest("#hmoreBody")||e.target.closest("[data-engnew]")))return;
+ if(!e.target.isConnected)return;
+ hdrOpen=false;syncHdrMore();
+});
+document.addEventListener("keydown",function(e){
+ if(e.key!="Escape"||!hdrOpen)return;
+ hdrOpen=false;syncHdrMore();
+});
 
 
 render();
