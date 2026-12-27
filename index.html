@@ -454,26 +454,26 @@ details.srcbox summary:hover{border-color:var(--line);color:var(--ink)}
 :root{--raise:#fff}
 :root[data-theme=dark]{--raise:#242423}
 @media(prefers-color-scheme:dark){:root:not([data-theme]){--raise:#242423}}
-#tree{padding-inline:4px}
+#tree{padding-inline:3px}
 /* sheet row = section heading */
 .treebody{gap:0}
 .tnode{
- gap:3px;padding:6px 3px;min-height:33px;line-height:1.4;
+ gap:3px;padding:6px 2px;min-height:33px;line-height:1.4;
  border:0;border-radius:var(--r1);
  border-inline-start:2px solid transparent;
  border-top:1px solid var(--line);
- font-size:12.5px;font-weight:700;color:var(--ink);
+ font-size:11.5px;font-weight:700;color:var(--ink);
  background:none;
 }
 .treebody>.tnode:first-child{border-top-color:transparent}
 .tnode:hover{background:var(--raise)}
 .tnode[aria-expanded=true]{background:var(--raise);border-top-color:transparent}
 .tnode.sel{background:var(--raise);border-inline-start-color:var(--pri);border-top-color:transparent}
-.tnode .tcar{width:14px;font-size:14px;color:var(--mute);opacity:1}
+.tnode .tcar{width:12px;font-size:14px;color:var(--mute);opacity:1}
 .tnode:hover .tcar,.tnode[aria-expanded=true] .tcar{color:var(--ink)}
-.tidx{flex:none;width:18px;text-align:center;font-size:11.5px;font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums}
+.tidx{flex:none;width:27px;text-align:center;font-size:10.5px;font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums}
 .tname{flex:1;min-width:0;font-weight:700}
-.tcnt{flex:none;min-width:25px;text-align:end;font-size:10.5px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}
+.tcnt{flex:none;width:31px;text-align:end;font-size:10px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}
 /* procedure rows = contents, indented under the heading */
 .tleaves{gap:1px;margin:2px 0 6px;margin-inline-start:13px;padding-inline-start:9px;border-inline-start:1px solid var(--line)}
 @supports (color:color-mix(in srgb,red,blue)){.tleaves{border-inline-start-color:color-mix(in srgb,var(--line) 45%,var(--mute))}}
@@ -487,6 +487,17 @@ details.srcbox summary:hover{border-color:var(--line);color:var(--ink)}
 .tleaf.sel .tcode{color:var(--ink);opacity:.62}
 .tleaf.sel .tmark{color:var(--pri);opacity:1}
 @media print{.tleaves{border-inline-start-color:#e5e3df}}
+/* ===== v3.38: the engagement panel is anchored to the control that opened it ===== */
+@media screen and (min-width:1100px){#shell{grid-template-columns:330px minmax(0,1fr)}}
+@media screen and (min-width:1400px){#shell{grid-template-columns:352px minmax(0,1fr)}}
+#hmoreBody.open{
+ position:fixed;top:auto;bottom:auto;left:auto;right:auto;
+ inset-inline-start:auto;inset-inline-end:auto;
+ width:min(430px,92vw);max-height:calc(100dvh - 24px);overflow:auto;
+ background:var(--card);border:1px solid var(--line);border-radius:12px;
+ box-shadow:0 14px 38px rgba(0,0,0,.22);padding:12px;z-index:60;
+}
+@media print{#hmoreBody.open{position:static;inset-inline-start:auto;inset-inline-end:auto;width:auto;max-height:none;box-shadow:none;border:0;padding:0}}
 </style><script>try{var _th=localStorage.getItem("ifrs-isa-theme-v1");if(_th=="dark"||_th=="light")document.documentElement.setAttribute("data-theme",_th)}catch(_){}</script></head><body>
 <header><div class="tbar"><input id="q" type="search"><div class="tbtns" id="tbtns"></div></div><nav id="tabs"></nav><button id="hmore" type="button" aria-expanded="false" aria-controls="hmoreBody"><span class="hmore-lab" id="hmoreLab"></span><span class="hmore-name" id="hmoreName"></span><span class="hmore-car" aria-hidden="true">▾</span></button><div class="hmore-body" id="hmoreBody"><div id="engsec"></div><div id="engrow" class="engrow"><button id="exp" type="button"></button></div><div id="bkprow" class="bkprow"><button id="bkp" type="button" data-bkp="1"></button><button id="rst" type="button" data-rst="1"></button><input id="bkpfile" type="file" accept="application/json,.json" hidden></div><p id="bkpmsg" class="engmsg bkpmsg" hidden></p><div id="bkpconfirm" hidden></div><div id="ver" class="ver"></div></div></header><div id="shell"><aside id="tree" aria-label="الشيتات والإجراءات"></aside><main id="m"></main></div><section id="rep" aria-hidden="true"></section>
 <script>
@@ -582,7 +593,7 @@ function render(){
  else if(tab=="A")h=Object.keys(A).filter(USED).map(k=>lk("as:"+k,`<b>${A[k][lang=="ar"?0:1]} (${k})</b><div class="mute">${A[k][lang=="ar"?2:3]}</div>`)).join("");
  else if(tab=="S"){const g=[...new Set(D.S.map(x=>x.group))];const sg=g.includes(grp)?grp:"all";h=`<div>${["all",...g].map(x=>`<button data-g="${x}" aria-pressed="${sg==x}">${x=="all"?t.all:x}</button>`).join("")}</div>`+D.S.filter(x=>sg=="all"||x.group==sg).map(sc).join("")}
  else{const pool=grp=='all'?D.P:D.P.filter(x=>x.sheet==grp);const dn=pool.filter(x=>doneSet.has(x.id)).length,tot=pool.length,pct=tot?Math.round(dn*100/tot):0;const shown=openOnly?pool.filter(x=>isOpen(x.id)):pool;if(grp=='all'){h='<div class="ptools">'+ddHtml(t)+'</div>'}else{h='<div class="ptools">'+ddHtml(t)+addBtn(t,'obar-desk')+'<div class="pbar"><div class="ptxt"><b>'+dn+' '+t.doneOf+' '+tot+' ('+pct+'%)</b></div>'+'<div class="pfill"><i style="width:'+pct+'%"></i></div>'+'<div class="pctl"><button data-o="1" aria-pressed="'+openOnly+'">'+(openOnly?t.showAll:t.openOnly)+'</button>'+'<button data-clear="'+grp+'">'+t.clearSheet+'</button></div></div></div>'+addBtn(t,'obar-mob')+pager("sh",grp)+(shown.length?shown.map(pc).join(''):emptyHtml(pool.length?'open':'sheet',t))}}
- if(openPanel)h=panelHtml()+h;if(notesPanel)h=notesHtml()+h;$("m").innerHTML=h;if(tab=="P"&&ddOpen){const _q=$("ddq");if(_q){try{_q.focus({preventScroll:true})}catch(_){_q.focus()}ddFilter()}}const _v=$("ver");if(_v)_v.textContent="v3.37 · 2026-12-27 · "+OWNER.email;$("exp").textContent=t.exportRep;bkpLabels();
+ if(openPanel)h=panelHtml()+h;if(notesPanel)h=notesHtml()+h;$("m").innerHTML=h;if(tab=="P"&&ddOpen){const _q=$("ddq");if(_q){try{_q.focus({preventScroll:true})}catch(_){_q.focus()}ddFilter()}}const _v=$("ver");if(_v)_v.textContent="v3.38 · 2026-12-27 · "+OWNER.email;$("exp").textContent=t.exportRep;bkpLabels();
 $("hmoreLab").textContent=t.eng;$("hmoreName").textContent=engLabel()+(engMeta()?" · "+engMeta():"")+(ENGS.list.length>1?"":"");if($("engsec"))$("engsec").innerHTML=engPanelHtml();syncHdrMore();
 setHdr();treeRender();
 }
@@ -866,7 +877,7 @@ document.addEventListener('click',function(e){
 const T4={ar:{bkp:"نسخة احتياطية",rst:"استعادة من نسخة",bkpMade:"تم إنشاء النسخة: {n} مفتاح. احفظ الملف على Drive أو أي مكان آمن.",bkpFail:"تعذر إنشاء النسخة على المتصفح ده.",rstInvalid:"الملف ده مش نسخة احتياطية صالحة. لم يتغير أي شيء.",rstEmpty:"الملف مفيهوش أي بيانات من التطبيق. لم يتغير أي شيء.",rstSummary:"الملف فيه {e} ارتباط و{n} مفتاح، اتصدّر في {d}، وإصدار التطبيق {v}.",rstWarn:"الاستعادة هتستبدل اللي محفوظ على الجهاز ده. أي ارتباط أو ملاحظة أو علامة مش موجود في الملف هتضيع.",rstConfirm:"تأكيد الاستعادة",rstCancel:"إلغاء",rstDone:"تمت الاستعادة. أعد فتح التطبيق لو البيانات مش ظاهرة.",noneEng:"بدون ارتباطات"},
 en:{bkp:"Backup",rst:"Restore",bkpMade:"Backup created: {n} keys. Keep the file in Drive or somewhere safe.",bkpFail:"Could not create the backup in this browser.",rstInvalid:"That file is not a valid backup. Nothing was changed.",rstEmpty:"The file has no app data. Nothing was changed.",rstSummary:"This file has {e} and {n} keys, exported {d}, app version {v}.",rstWarn:"Restoring replaces what is saved on this device. Anything not in the file will be lost.",rstConfirm:"Confirm restore",rstCancel:"Cancel",rstDone:"Restored. Reopen the app if the data does not show.",noneEng:"no engagements"}};
 Object.keys(T4.ar).forEach(k=>{T.ar[k]=T4.ar[k];T.en[k]=T4.en[k]});
-const APPVER="v3.37 · 2026-12-27",BKPFMT="ifrs-isa-backup";
+const APPVER="v3.38 · 2026-12-27",BKPFMT="ifrs-isa-backup";
 let pendingBkp=null;
 function bkpKeys(){const out=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf("ifrs-isa-")===0)out.push(k)}}catch(e){}return out.sort()}
 function buildBackup(){const keys={},list=bkpKeys();list.forEach(function(k){keys[k]=localStorage.getItem(k)});
@@ -1182,6 +1193,54 @@ document.addEventListener('click',function(e){
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,done)}
   else{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(_){}document.body.removeChild(ta);done()}
 });
+
+/* ===== v3.38: the engagement panel opens under the control that opened it ===== */
+let engSel=null,engRect=null;
+function engPlace(){
+ const p=document.getElementById("hmoreBody");
+ if(!p||!p.classList.contains("open"))return;
+ let el=engSel?document.querySelector(engSel):null;
+ let rect=null;
+ if(el&&el.isConnected){const r=el.getBoundingClientRect();if(r.width>0&&r.height>0)rect={left:r.left,right:r.right,top:r.top,bottom:r.bottom,inHeader:!!el.closest("header")}}
+ else rect=engRect;
+ if(!rect){const a=document.getElementById("hmore");if(!a)return;const r=a.getBoundingClientRect();rect={left:r.left,right:r.right,top:r.top,bottom:r.bottom,inHeader:true}}
+ const vw=document.documentElement.clientWidth||window.innerWidth;
+ const vh=document.documentElement.clientHeight||window.innerHeight;
+ const m=8,gap=6;
+ p.style.position="fixed";
+ const pw=p.offsetWidth||Math.min(430,vw-2*m),ph=p.offsetHeight||0;
+ const rtl=(getComputedStyle(document.documentElement).direction||"rtl")==="rtl";
+ let left=rtl?(rect.right-pw):rect.left;
+ left=Math.max(m,Math.min(left,vw-pw-m));
+ let top=rect.bottom+gap;
+ const hdr=document.querySelector("header");
+ if(rect.inHeader&&hdr){const hb=hdr.getBoundingClientRect();if(hb.bottom+gap>top)top=hb.bottom+gap}
+ let maxH=vh-top-m;
+ if(maxH<200){
+  const above=rect.top-gap-m;
+  if(above>maxH){top=Math.max(m,rect.top-gap-ph);maxH=vh-top-m}
+ }
+ p.style.right="auto";p.style.bottom="auto";
+ p.style.left=Math.round(left)+"px";
+ p.style.top=Math.round(top)+"px";
+ p.style.maxHeight=Math.round(Math.max(140,maxH))+"px";
+}
+document.addEventListener("click",function(e){
+ if(!e.target||!e.target.closest)return;
+ const t=e.target;
+ const hm=t.closest("#hmore");
+ const nn=t.closest("[data-engnew]");
+ let anchor=null,sel=null;
+ if(hm){anchor=hm;sel="#hmore"}
+ else if(nn&&!nn.closest("#hmoreBody")){anchor=nn;sel="#tree [data-engnew]"}
+ if(!anchor)return;
+ const r=anchor.getBoundingClientRect();
+ engSel=sel;
+ engRect={left:r.left,right:r.right,top:r.top,bottom:r.bottom,inHeader:!!anchor.closest("header")};
+ setTimeout(function(){if(hdrOpen)engPlace()},0);
+},true);
+window.addEventListener("resize",function(){if(hdrOpen)engPlace()});
+window.addEventListener("scroll",function(){if(hdrOpen)engPlace()},{passive:true});
 </script>
 <script data-goatcounter="https://mahmoudaudit.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>
