@@ -450,6 +450,43 @@ details.srcbox summary:hover{border-color:var(--line);color:var(--ink)}
 .empty p{margin:0;color:var(--mute);font-size:var(--t3);max-width:52ch}
 .empty .pbtn{margin-top:var(--s1);align-self:flex-start;min-height:36px;padding:0 var(--s4);font-size:var(--t2)}
 @media print{body{font-size:11pt;line-height:1.5}header{border-bottom:0}.empty{display:none}}
+/* ===== v3.37: tree hierarchy - sheets are headings, procedures are their contents ===== */
+:root{--raise:#fff}
+:root[data-theme=dark]{--raise:#242423}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){--raise:#242423}}
+#tree{padding-inline:4px}
+/* sheet row = section heading */
+.treebody{gap:0}
+.tnode{
+ gap:3px;padding:6px 3px;min-height:33px;line-height:1.4;
+ border:0;border-radius:var(--r1);
+ border-inline-start:2px solid transparent;
+ border-top:1px solid var(--line);
+ font-size:12.5px;font-weight:700;color:var(--ink);
+ background:none;
+}
+.treebody>.tnode:first-child{border-top-color:transparent}
+.tnode:hover{background:var(--raise)}
+.tnode[aria-expanded=true]{background:var(--raise);border-top-color:transparent}
+.tnode.sel{background:var(--raise);border-inline-start-color:var(--pri);border-top-color:transparent}
+.tnode .tcar{width:14px;font-size:14px;color:var(--mute);opacity:1}
+.tnode:hover .tcar,.tnode[aria-expanded=true] .tcar{color:var(--ink)}
+.tidx{flex:none;width:18px;text-align:center;font-size:11.5px;font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums}
+.tname{flex:1;min-width:0;font-weight:700}
+.tcnt{flex:none;min-width:25px;text-align:end;font-size:10.5px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}
+/* procedure rows = contents, indented under the heading */
+.tleaves{gap:1px;margin:2px 0 6px;margin-inline-start:13px;padding-inline-start:9px;border-inline-start:1px solid var(--line)}
+@supports (color:color-mix(in srgb,red,blue)){.tleaves{border-inline-start-color:color-mix(in srgb,var(--line) 45%,var(--mute))}}
+.tleaf{gap:6px;padding:4px 5px;border-radius:6px;font-size:var(--t0);font-weight:400;color:var(--mute);line-height:1.55}
+.tleaf:hover{background:var(--raise)}
+.tleaf .tmark{width:11px;flex:none;text-align:center;font-size:10.5px;color:var(--mute);opacity:.75}
+.tleaf .tcode{flex:none;min-width:33px;text-align:start;font-size:var(--t0);color:var(--mute);opacity:.7;font-variant-numeric:tabular-nums}
+.tlt{color:var(--mute);font-weight:400}
+.tleaf.sel{background:var(--raise);font-weight:400}
+.tleaf.sel .tlt{color:var(--ink);font-weight:600}
+.tleaf.sel .tcode{color:var(--ink);opacity:.62}
+.tleaf.sel .tmark{color:var(--pri);opacity:1}
+@media print{.tleaves{border-inline-start-color:#e5e3df}}
 </style><script>try{var _th=localStorage.getItem("ifrs-isa-theme-v1");if(_th=="dark"||_th=="light")document.documentElement.setAttribute("data-theme",_th)}catch(_){}</script></head><body>
 <header><div class="tbar"><input id="q" type="search"><div class="tbtns" id="tbtns"></div></div><nav id="tabs"></nav><button id="hmore" type="button" aria-expanded="false" aria-controls="hmoreBody"><span class="hmore-lab" id="hmoreLab"></span><span class="hmore-name" id="hmoreName"></span><span class="hmore-car" aria-hidden="true">▾</span></button><div class="hmore-body" id="hmoreBody"><div id="engsec"></div><div id="engrow" class="engrow"><button id="exp" type="button"></button></div><div id="bkprow" class="bkprow"><button id="bkp" type="button" data-bkp="1"></button><button id="rst" type="button" data-rst="1"></button><input id="bkpfile" type="file" accept="application/json,.json" hidden></div><p id="bkpmsg" class="engmsg bkpmsg" hidden></p><div id="bkpconfirm" hidden></div><div id="ver" class="ver"></div></div></header><div id="shell"><aside id="tree" aria-label="الشيتات والإجراءات"></aside><main id="m"></main></div><section id="rep" aria-hidden="true"></section>
 <script>
@@ -545,7 +582,7 @@ function render(){
  else if(tab=="A")h=Object.keys(A).filter(USED).map(k=>lk("as:"+k,`<b>${A[k][lang=="ar"?0:1]} (${k})</b><div class="mute">${A[k][lang=="ar"?2:3]}</div>`)).join("");
  else if(tab=="S"){const g=[...new Set(D.S.map(x=>x.group))];const sg=g.includes(grp)?grp:"all";h=`<div>${["all",...g].map(x=>`<button data-g="${x}" aria-pressed="${sg==x}">${x=="all"?t.all:x}</button>`).join("")}</div>`+D.S.filter(x=>sg=="all"||x.group==sg).map(sc).join("")}
  else{const pool=grp=='all'?D.P:D.P.filter(x=>x.sheet==grp);const dn=pool.filter(x=>doneSet.has(x.id)).length,tot=pool.length,pct=tot?Math.round(dn*100/tot):0;const shown=openOnly?pool.filter(x=>isOpen(x.id)):pool;if(grp=='all'){h='<div class="ptools">'+ddHtml(t)+'</div>'}else{h='<div class="ptools">'+ddHtml(t)+addBtn(t,'obar-desk')+'<div class="pbar"><div class="ptxt"><b>'+dn+' '+t.doneOf+' '+tot+' ('+pct+'%)</b></div>'+'<div class="pfill"><i style="width:'+pct+'%"></i></div>'+'<div class="pctl"><button data-o="1" aria-pressed="'+openOnly+'">'+(openOnly?t.showAll:t.openOnly)+'</button>'+'<button data-clear="'+grp+'">'+t.clearSheet+'</button></div></div></div>'+addBtn(t,'obar-mob')+pager("sh",grp)+(shown.length?shown.map(pc).join(''):emptyHtml(pool.length?'open':'sheet',t))}}
- if(openPanel)h=panelHtml()+h;if(notesPanel)h=notesHtml()+h;$("m").innerHTML=h;if(tab=="P"&&ddOpen){const _q=$("ddq");if(_q){try{_q.focus({preventScroll:true})}catch(_){_q.focus()}ddFilter()}}const _v=$("ver");if(_v)_v.textContent="v3.36 · 2026-12-27 · "+OWNER.email;$("exp").textContent=t.exportRep;bkpLabels();
+ if(openPanel)h=panelHtml()+h;if(notesPanel)h=notesHtml()+h;$("m").innerHTML=h;if(tab=="P"&&ddOpen){const _q=$("ddq");if(_q){try{_q.focus({preventScroll:true})}catch(_){_q.focus()}ddFilter()}}const _v=$("ver");if(_v)_v.textContent="v3.37 · 2026-12-27 · "+OWNER.email;$("exp").textContent=t.exportRep;bkpLabels();
 $("hmoreLab").textContent=t.eng;$("hmoreName").textContent=engLabel()+(engMeta()?" · "+engMeta():"")+(ENGS.list.length>1?"":"");if($("engsec"))$("engsec").innerHTML=engPanelHtml();syncHdrMore();
 setHdr();treeRender();
 }
@@ -829,7 +866,7 @@ document.addEventListener('click',function(e){
 const T4={ar:{bkp:"نسخة احتياطية",rst:"استعادة من نسخة",bkpMade:"تم إنشاء النسخة: {n} مفتاح. احفظ الملف على Drive أو أي مكان آمن.",bkpFail:"تعذر إنشاء النسخة على المتصفح ده.",rstInvalid:"الملف ده مش نسخة احتياطية صالحة. لم يتغير أي شيء.",rstEmpty:"الملف مفيهوش أي بيانات من التطبيق. لم يتغير أي شيء.",rstSummary:"الملف فيه {e} ارتباط و{n} مفتاح، اتصدّر في {d}، وإصدار التطبيق {v}.",rstWarn:"الاستعادة هتستبدل اللي محفوظ على الجهاز ده. أي ارتباط أو ملاحظة أو علامة مش موجود في الملف هتضيع.",rstConfirm:"تأكيد الاستعادة",rstCancel:"إلغاء",rstDone:"تمت الاستعادة. أعد فتح التطبيق لو البيانات مش ظاهرة.",noneEng:"بدون ارتباطات"},
 en:{bkp:"Backup",rst:"Restore",bkpMade:"Backup created: {n} keys. Keep the file in Drive or somewhere safe.",bkpFail:"Could not create the backup in this browser.",rstInvalid:"That file is not a valid backup. Nothing was changed.",rstEmpty:"The file has no app data. Nothing was changed.",rstSummary:"This file has {e} and {n} keys, exported {d}, app version {v}.",rstWarn:"Restoring replaces what is saved on this device. Anything not in the file will be lost.",rstConfirm:"Confirm restore",rstCancel:"Cancel",rstDone:"Restored. Reopen the app if the data does not show.",noneEng:"no engagements"}};
 Object.keys(T4.ar).forEach(k=>{T.ar[k]=T4.ar[k];T.en[k]=T4.en[k]});
-const APPVER="v3.36 · 2026-12-27",BKPFMT="ifrs-isa-backup";
+const APPVER="v3.37 · 2026-12-27",BKPFMT="ifrs-isa-backup";
 let pendingBkp=null;
 function bkpKeys(){const out=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf("ifrs-isa-")===0)out.push(k)}}catch(e){}return out.sort()}
 function buildBackup(){const keys={},list=bkpKeys();list.forEach(function(k){keys[k]=localStorage.getItem(k)});
@@ -899,12 +936,12 @@ function treeHtml(){
   const dn=list.filter(function(p){return doneSet.has(p.id)}).length;
   const isOpen=TREE.open.has(sh);
   h+='<button type="button" class="tnode'+((sh==grp&&tab=="P"&&!curId)?" sel":"")+'" data-tsheet="'+escA(sh)+'" aria-expanded="'+isOpen+'">'+
-     '<span class="tcar" data-tcar="1">'+(isOpen?'▾':'▸')+'</span><span class="tidx">'+esc(sh)+'</span><span class="tname">'+esc(sheetArea(sh))+'</span><span class="tcnt">'+dn+'/'+list.length+'</span></button>';
+     '<span class="tcar" data-tcar="1">'+(isOpen?'▾':'▸')+'</span><span class="tidx">'+esc(sh)+'</span><span class="tname" title="'+escA(sheetArea(sh))+'">'+esc(sheetArea(sh))+'</span><span class="tcnt">'+dn+'/'+list.length+'</span></button>';
   if(isOpen){
    h+='<div class="tleaves">';
    list.forEach(function(p){
     const id=p.id,done=doneSet.has(id),nt=!!String(noteText(id)||"").trim(),st=Array.isArray(STEPS[id])&&STEPS[id].length;
-    h+='<a class="tleaf'+(id==curId?' sel':'')+(done?' done':'')+'" href="#'+encodeURIComponent(id)+'"><span class="tmark">'+(done?'✓':(nt?'✎':(st?'◔':'')))+'</span><span class="tcode">'+esc(pcode(p))+'</span><span class="tlt">'+esc(L(p.name))+'</span></a>';
+    h+='<a class="tleaf'+(id==curId?' sel':'')+(done?' done':'')+'" href="#'+encodeURIComponent(id)+'"><span class="tmark">'+(done?'✓':(nt?'✎':(st?'◔':'')))+'</span><span class="tcode">'+esc(pcode(p))+'</span><span class="tlt" title="'+escA(L(p.name))+'">'+esc(L(p.name))+'</span></a>';
    });
    h+='</div>';
   }
