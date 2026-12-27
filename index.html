@@ -514,6 +514,16 @@ details.srcbox summary:hover{border-color:var(--line);color:var(--ink)}
 
 
 
+
+
+
+
+
+
+
+
+
+
 /* ===== v3.45: direction 1 — مكتب المراجعة. surface only, structure untouched ===== */
 :root{--bg:#F6F3EC;--card:#FCF9F1;--ink:#12243F;--mute:#6F7F94;--line:#E4DCC9;--pri:#12243F;--on:#fff}
 /* header: navy bar with the gold rule */
@@ -686,6 +696,47 @@ header .tbar{--x:0}
 @media screen and (max-width:389px){#tabs{gap:2px}#tabs>button{padding:0 2px;font-size:11.5px;min-width:44px}}
 /* v3.49: the note control keeps its look but gets a 44px touch area on phones */
 @media screen and (max-width:1099px){.notebtn::after{content:"";position:absolute;inset:-10px;border-radius:10px}}
+/* ===== v3.50: compact phone header (two bands, ~104px) ===== */
+@media screen and (max-width:760px){
+ header{padding:8px 12px 0}
+ .tbar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;row-gap:0;order:0;flex:1 1 0%;min-width:0;margin:0}
+ header{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px}
+ .hbrand{order:1;flex:0 0 auto}
+ .hbrand svg{width:26px;height:26px;border-radius:7px}
+ .hbtxt{display:none}
+ #hmore{order:1;flex:0 0 auto;width:36px;min-width:36px;height:36px;padding:0;border-radius:10px;
+   background:#21324B;border:1px solid #3A4C68;display:inline-flex;align-items:center;justify-content:center;gap:2px}
+ #hmore::before{content:"";width:7px;height:7px;border-radius:50%;background:#C9A45C;flex:none}
+ #hmore .hmore-lab,#hmore .hmore-name{display:none}
+ #hmore .hmore-car{display:inline;font-size:10px;line-height:1;color:#D8B871}
+ #q{order:3;flex:1 1 0%;width:auto;min-width:0;height:36px;font-size:13px;padding:0 10px;border-radius:10px}
+ .tbtns{order:4;flex:0 0 auto;display:flex;gap:4px;margin:0}
+ .tbtns .ibtn{width:32px;min-width:32px;height:32px}
+ #tabs{order:2;flex:1 0 100%;height:44px;margin:2px 0 0;gap:4px;align-items:center}
+ #tabs>button{height:44px;font-size:12px}
+ #tabs>button[aria-pressed=true]::before{inset:auto 8px 2px;height:2px}
+}
+@media screen and (max-width:389px){
+ #tabs>button{padding:0 2px;font-size:11.5px;min-width:44px}
+ .tbar #q{flex:1 1 0%;width:0;min-width:0}
+ #q{font-size:11.5px;padding:0 6px}
+ .tbtns .ibtn{width:30px;min-width:30px;height:30px}
+ .tbar{gap:3px 4px}
+}
+/* v3.51: the desktop engagement pill always fits its text, truncating cleanly with the full name on hover */
+@media screen and (min-width:1100px){
+ #hmore{flex:0 1 auto;width:auto;min-width:0;max-width:min(34vw,380px)}
+ .tbar #q{min-width:180px}
+ #hmore .hmore-lab{flex:none;white-space:nowrap}
+ #hmore .hmore-name{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #hmore .hmore-car{flex:none}
+}
+/* v3.51: final phone header overrides (must stay last in this region) */
+@media screen and (max-width:760px){
+ .tbar #q{flex:1 1 0%!important;width:0!important;min-width:0!important;font-size:12px!important;padding:0 8px!important}
+ .tbar{flex:1 1 0%!important;min-width:0}
+ #hmore{flex:0 0 auto!important}
+}
 </style><script>try{var _th=localStorage.getItem("ifrs-isa-theme-v1");if(_th=="dark"||_th=="light")document.documentElement.setAttribute("data-theme",_th)}catch(_){}</script></head><body>
 <header><div class="tbar"><div class="hbrand"><svg viewBox="0 0 1000 1000" aria-hidden="true" focusable="false"><rect width="1000" height="1000" rx="220" fill="#12243F"/><path fill="#C9A45C" d="M201 201H719V331H331V719H201Z"/><path fill="#F6F3EC" d="M799 799H281V669H669V281H799Z"/><rect x="425" y="425" width="150" height="150" fill="#C9A45C"/></svg><span class="hbtxt"><span class="hbn">محكم</span><span class="hbtag">أوراق عمل المراجعة</span></span></div><input id="q" type="search"><div class="tbtns" id="tbtns"></div></div><nav id="tabs"></nav><button id="hmore" type="button" aria-expanded="false" aria-controls="hmoreBody"><span class="hmore-lab" id="hmoreLab"></span><span class="hmore-name" id="hmoreName"></span><span class="hmore-car" aria-hidden="true">▾</span></button><div class="hmore-body" id="hmoreBody"><div id="engsec"></div><div id="engrow" class="engrow"><button id="exp" type="button"></button></div><div id="bkprow" class="bkprow"><button id="bkp" type="button" data-bkp="1"></button><button id="rst" type="button" data-rst="1"></button><input id="bkpfile" type="file" accept="application/json,.json" hidden></div><p id="bkpmsg" class="engmsg bkpmsg" hidden></p><div id="bkpconfirm" hidden></div><div id="ver" class="ver"></div></div></header><div id="shell"><aside id="tree" aria-label="الشيتات والإجراءات"></aside><main id="m"></main></div><section id="rep" aria-hidden="true"></section>
 <script>
@@ -737,8 +788,8 @@ try{prepName=localStorage.getItem(PREPKEY)||""}catch(e){}
 
 function saveDone(){pay().done=[...doneSet];savePay()}
 function setDone(id,on){if(on)doneSet.add(id);else doneSet.delete(id);saveDone()}
-const T={ar:{S:"المعايير",P:"الإجراءات",A:"التأكيدات",other:"English",ph:"ابحث بالكلمة أو رقم المعيار أو الإجراء",none:"لا توجد نتائج",eff:"السريان",stat:"الحالة",src:"الصفحة الرسمية (تحتاج إنترنت)",srcChk:"مصدر التحقق",goal:"نص الاختبار",steps:"كيف تنفذه",evidence:"أدلة الإثبات",asr:"التأكيدات التي يغطيها، وماذا يحدث لو لم ينفذ",refs:"المعايير المرتبطة",linked:"الإجراءات المرتبطة",soon:"لم يُضف بعد",letters:"حروف الشيت الأصلية",all:"الكل",choose:"اختر",o:"تم التحقق من مصدر رسمي",s:"تم التحقق من مصدر ثانوي فقط",u:"لم يتم التحقق: راجع المصدر الرسمي قبل الاعتماد",note:"ملاحظة على الشيت",cov:"التأكيدات والإجراءات المرتبطة",gap:"لا يوجد إجراء في الشيت يغطي هذا التأكيد",noMatch:"بدون تأكيد مطابق",asStd:"معايير هذا التأكيد تختبرها",asProcs:"إجراءات تغطي هذا التأكيد",pc:"إجراء",done:"تم",tick:"تم التنفيذ",prog:"التقدم",doneOf:"من",openOnly:"المتبقي فقط",showAll:"كل الإجراءات",clearSheet:"مسح العلامات",engList:"الارتباطات",engName:"اسم الارتباط",engClient:"اسم العميل",engYear:"سنة الإنهاء",engAuditor:"اسم المراجع",engNewTitle:"ارتباط جديد",engRenameTitle:"تعديل الارتباط",engSave:"حفظ",engNeedClient:"اكتب اسم العميل الأول",engNewItem:"+ ارتباط جديد",engRename:"تعديل",engDelete:"حذف",engDeleteConfirm:"تأكيد الحذف؟",engOnlyOne:"لازم يفضل ارتباط واحد على الأقل",sheet:"الشيت",ver:"الإصدار",eng:"الارتباط",engPh:"الاسم بالإنجليزية (اختياري)",repTitle:"تقرير الارتباط",date:"التاريخ",totals:"الإجماليات",doneProcs:"الإجراءات المنفذة",noneDone:"لم يُعلَّم أي إجراء بعد",asrShort:"التأكيدات",exportRep:"تصدير التقرير",newEng:"ارتباط جديد",newEngConfirm:"اضغط للتأكيد",prep:"إعداد",prepPh:"الاسم والوظيفة",repSub:"ملخص تنفيذ إجراءات المراجعة",repEng:"الارتباط",repDate:"التاريخ",repVer:"إصدار التطبيق",thSheet:"الشيت",thTotal:"الإجمالي",thDone:"منفذ",thRemain:"متبقٍ",thPct:"النسبة",thId:"#",thProc:"الإجراء",thAsr:"التأكيدات",thRefs:"المعايير",thStatus:"الحالة",stDone:"منفذ",stTodo:"غير منفذ",full:"مكتمل",partial:"جزئي",sigPrep:"إعداد",sigRev:"مراجعة",sigDate:"التاريخ",page:"صفحة",ofPages:"من",noneInScope:"لا توجد شيتات منفذة بعد.",ddPh:"ابحث بالاسم أو الكود",ddAll:"كل الشيتات",repNote:"يعرض هذا التقرير الإجراءات المنفذة، والإجراءات المفتوحة التي لها ملاحظة، في الشيتات التي بدأ العمل عليها؛ وعدد الإجراءات المتبقية في جدول الإجماليات."},
-en:{S:"Standards",P:"Procedures",A:"Assertions",other:"عربي",ph:"Search word, standard or procedure",none:"No results",eff:"Effective",stat:"Status",src:"Official page (needs internet)",srcChk:"Verification source",goal:"Test wording",steps:"How to perform",evidence:"Evidence",asr:"Assertions covered, and what happens if skipped",refs:"Related standards",linked:"Linked procedures",soon:"not added yet",letters:"Original sheet letters",all:"All",choose:"Choose",o:"Checked against an official source",s:"Checked on secondary sources only",u:"Unchecked: verify on the official source before relying on it",note:"Sheet note",cov:"Assertions and linked procedures",gap:"No procedure in the sheet covers this assertion",noMatch:"no matching assertion",asStd:"Standards this assertion tests",asProcs:"Procedures covering this assertion",pc:"procedures",done:"Done",tick:"Mark done",prog:"Progress",doneOf:"of",openOnly:"Open only",showAll:"All procedures",clearSheet:"Clear marks",engList:"Engagements",engName:"Engagement name",engClient:"Client name",engYear:"Year end",engAuditor:"Auditor",engNewTitle:"New engagement",engRenameTitle:"Edit engagement",engSave:"Save",engNeedClient:"Enter the client name first",engNewItem:"+ New engagement",engRename:"Rename",engDelete:"Delete",engDeleteConfirm:"Confirm delete?",engOnlyOne:"Keep at least one engagement",sheet:"Sheet",ver:"Version",eng:"Engagement",engPh:"English name (optional)",repTitle:"Engagement report",date:"Date",totals:"Totals",doneProcs:"Procedures completed",noneDone:"No procedure ticked yet",asrShort:"Assertions",exportRep:"Export report",newEng:"New engagement",newEngConfirm:"Tap again to confirm",prep:"Prepared by",prepPh:"Name and title",repSub:"Summary of audit procedures performed",repEng:"Engagement",repDate:"Date",repVer:"App version",thSheet:"Sheet",thTotal:"Total",thDone:"Done",thRemain:"Open",thPct:"%",thId:"#",thProc:"Procedure",thAsr:"Assertions",thRefs:"Standards",thStatus:"Status",stDone:"Done",stTodo:"Open",full:"complete",partial:"partial",sigPrep:"Prepared",sigRev:"Reviewed",sigDate:"Date",page:"Page",ofPages:"of",noneInScope:"No sheet has a ticked procedure yet.",ddPh:"Search by name or code",ddAll:"All sheets",repNote:"This report lists the procedures you ticked and any open procedure that carries a note, for the sheets you have started; outstanding counts are in the summary table."}};
+const T={ar:{S:"المعايير",P:"الإجراءات",A:"التأكيدات",other:"English",ph:"ابحث بالكلمة أو رقم المعيار أو الإجراء",phs:"ابحث بالكلمة أو الإجراء",none:"لا توجد نتائج",eff:"السريان",stat:"الحالة",src:"الصفحة الرسمية (تحتاج إنترنت)",srcChk:"مصدر التحقق",goal:"نص الاختبار",steps:"كيف تنفذه",evidence:"أدلة الإثبات",asr:"التأكيدات التي يغطيها، وماذا يحدث لو لم ينفذ",refs:"المعايير المرتبطة",linked:"الإجراءات المرتبطة",soon:"لم يُضف بعد",letters:"حروف الشيت الأصلية",all:"الكل",choose:"اختر",o:"تم التحقق من مصدر رسمي",s:"تم التحقق من مصدر ثانوي فقط",u:"لم يتم التحقق: راجع المصدر الرسمي قبل الاعتماد",note:"ملاحظة على الشيت",cov:"التأكيدات والإجراءات المرتبطة",gap:"لا يوجد إجراء في الشيت يغطي هذا التأكيد",noMatch:"بدون تأكيد مطابق",asStd:"معايير هذا التأكيد تختبرها",asProcs:"إجراءات تغطي هذا التأكيد",pc:"إجراء",done:"تم",tick:"تم التنفيذ",prog:"التقدم",doneOf:"من",openOnly:"المتبقي فقط",showAll:"كل الإجراءات",clearSheet:"مسح العلامات",engList:"الارتباطات",engName:"اسم الارتباط",engClient:"اسم العميل",engYear:"سنة الإنهاء",engAuditor:"اسم المراجع",engNewTitle:"ارتباط جديد",engRenameTitle:"تعديل الارتباط",engSave:"حفظ",engNeedClient:"اكتب اسم العميل الأول",engNewItem:"+ ارتباط جديد",engRename:"تعديل",engDelete:"حذف",engDeleteConfirm:"تأكيد الحذف؟",engOnlyOne:"لازم يفضل ارتباط واحد على الأقل",sheet:"الشيت",ver:"الإصدار",eng:"الارتباط",engPh:"الاسم بالإنجليزية (اختياري)",repTitle:"تقرير الارتباط",date:"التاريخ",totals:"الإجماليات",doneProcs:"الإجراءات المنفذة",noneDone:"لم يُعلَّم أي إجراء بعد",asrShort:"التأكيدات",exportRep:"تصدير التقرير",newEng:"ارتباط جديد",newEngConfirm:"اضغط للتأكيد",prep:"إعداد",prepPh:"الاسم والوظيفة",repSub:"ملخص تنفيذ إجراءات المراجعة",repEng:"الارتباط",repDate:"التاريخ",repVer:"إصدار التطبيق",thSheet:"الشيت",thTotal:"الإجمالي",thDone:"منفذ",thRemain:"متبقٍ",thPct:"النسبة",thId:"#",thProc:"الإجراء",thAsr:"التأكيدات",thRefs:"المعايير",thStatus:"الحالة",stDone:"منفذ",stTodo:"غير منفذ",full:"مكتمل",partial:"جزئي",sigPrep:"إعداد",sigRev:"مراجعة",sigDate:"التاريخ",page:"صفحة",ofPages:"من",noneInScope:"لا توجد شيتات منفذة بعد.",ddPh:"ابحث بالاسم أو الكود",ddAll:"كل الشيتات",repNote:"يعرض هذا التقرير الإجراءات المنفذة، والإجراءات المفتوحة التي لها ملاحظة، في الشيتات التي بدأ العمل عليها؛ وعدد الإجراءات المتبقية في جدول الإجماليات."},
+en:{S:"Standards",P:"Procedures",A:"Assertions",other:"عربي",ph:"Search word, standard or procedure",phs:"Search by keyword or procedure",none:"No results",eff:"Effective",stat:"Status",src:"Official page (needs internet)",srcChk:"Verification source",goal:"Test wording",steps:"How to perform",evidence:"Evidence",asr:"Assertions covered, and what happens if skipped",refs:"Related standards",linked:"Linked procedures",soon:"not added yet",letters:"Original sheet letters",all:"All",choose:"Choose",o:"Checked against an official source",s:"Checked on secondary sources only",u:"Unchecked: verify on the official source before relying on it",note:"Sheet note",cov:"Assertions and linked procedures",gap:"No procedure in the sheet covers this assertion",noMatch:"no matching assertion",asStd:"Standards this assertion tests",asProcs:"Procedures covering this assertion",pc:"procedures",done:"Done",tick:"Mark done",prog:"Progress",doneOf:"of",openOnly:"Open only",showAll:"All procedures",clearSheet:"Clear marks",engList:"Engagements",engName:"Engagement name",engClient:"Client name",engYear:"Year end",engAuditor:"Auditor",engNewTitle:"New engagement",engRenameTitle:"Edit engagement",engSave:"Save",engNeedClient:"Enter the client name first",engNewItem:"+ New engagement",engRename:"Rename",engDelete:"Delete",engDeleteConfirm:"Confirm delete?",engOnlyOne:"Keep at least one engagement",sheet:"Sheet",ver:"Version",eng:"Engagement",engPh:"English name (optional)",repTitle:"Engagement report",date:"Date",totals:"Totals",doneProcs:"Procedures completed",noneDone:"No procedure ticked yet",asrShort:"Assertions",exportRep:"Export report",newEng:"New engagement",newEngConfirm:"Tap again to confirm",prep:"Prepared by",prepPh:"Name and title",repSub:"Summary of audit procedures performed",repEng:"Engagement",repDate:"Date",repVer:"App version",thSheet:"Sheet",thTotal:"Total",thDone:"Done",thRemain:"Open",thPct:"%",thId:"#",thProc:"Procedure",thAsr:"Assertions",thRefs:"Standards",thStatus:"Status",stDone:"Done",stTodo:"Open",full:"complete",partial:"partial",sigPrep:"Prepared",sigRev:"Reviewed",sigDate:"Date",page:"Page",ofPages:"of",noneInScope:"No sheet has a ticked procedure yet.",ddPh:"Search by name or code",ddAll:"All sheets",repNote:"This report lists the procedures you ticked and any open procedure that carries a note, for the sheets you have started; outstanding counts are in the summary table."}};
 const norm=s=>s.toLowerCase().replace(/[ً-ٰٟـ]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
 const text=o=>o==null?"":typeof o=="object"?Object.values(o).map(text).join(" "):String(o);
 let idx=[];function buildIdx(){idx=[...D.S,...D.P].map(o=>[o,norm(text(o))])}
@@ -772,7 +823,7 @@ let _paneId=null;
 function render(){
  trackOpen();
  const t=T[lang],id=hashId(),q=$("q").value.trim();
- document.documentElement.lang=lang;document.documentElement.dir=lang=="ar"?"rtl":"ltr";$("q").placeholder=t.ph;
+ document.documentElement.lang=lang;document.documentElement.dir=lang=="ar"?"rtl":"ltr";$("q").placeholder=qph(t);
  $("tabs").innerHTML=["P","A","S"].map(k=>`<button data-t="${k}" aria-pressed="${tab==k&&!id&&!q}">${t[k]}</button>`).join("")+`<button id="openbtn" aria-pressed="${openPanel}">${t.openBtn} (${openCount()})</button>`+`<button id="notesbtn" aria-pressed="${notesPanel}">${t.notesBtn} (${noteCount()})</button>`;
  $("tbtns").innerHTML=`<button id="lang" class="ibtn" aria-label="${escA(t.other)}" title="${escA(t.other)}">${lang=="ar"?"EN":"ع"}</button>`+thmBtn();
  const s=byId(id),p=D.P.find(x=>x.id==id),as=A[id.replace("as:","")];let h;
@@ -785,8 +836,8 @@ function render(){
  else{const pool=grp=='all'?D.P:D.P.filter(x=>x.sheet==grp);const dn=pool.filter(x=>doneSet.has(x.id)).length,tot=pool.length,pct=tot?Math.round(dn*100/tot):0;const shown=openOnly?pool.filter(x=>isOpen(x.id)):pool;if(grp=='all'){h='<div class="ptools">'+ddHtml(t)+'</div>'}else{h='<div class="ptools">'+ddHtml(t)+addBtn(t,'obar-desk')+'<div class="pbar"><div class="ptxt"><b>'+dn+' '+t.doneOf+' '+tot+' ('+pct+'%)</b></div>'+'<div class="pfill"><i style="width:'+pct+'%"></i></div>'+'<div class="pctl"><button data-o="1" aria-pressed="'+openOnly+'">'+(openOnly?t.showAll:t.openOnly)+'</button>'+'<button data-clear="'+escA(grp)+'">'+t.clearSheet+'</button></div></div></div>'+addBtn(t,'obar-mob')+pager("sh",grp)+(shown.length?shown.map(pc).join(''):emptyHtml(pool.length?'open':'sheet',t))}}
  if(openPanel)h=panelHtml()+h;if(notesPanel)h=notesHtml()+h;$("m").innerHTML=h;
  if(id!==_paneId){_paneId=id;const _mp=$("m");if(_mp)_mp.scrollTop=0}
- if(tab=="P"&&ddOpen){const _q=$("ddq");if(_q){try{_q.focus({preventScroll:true})}catch(_){_q.focus()}ddFilter()}}const _v=$("ver");if(_v)_v.textContent="v3.49 · 2026-12-27 · "+OWNER.email;$("exp").textContent=t.exportRep;bkpLabels();
-$("hmoreLab").textContent=t.eng;$("hmoreName").textContent=engLabel()+(engMeta()?" · "+engMeta():"")+(ENGS.list.length>1?"":"");if($("engsec"))$("engsec").innerHTML=engPanelHtml();syncHdrMore();
+ if(tab=="P"&&ddOpen){const _q=$("ddq");if(_q){try{_q.focus({preventScroll:true})}catch(_){_q.focus()}ddFilter()}}const _v=$("ver");if(_v)_v.textContent="v3.51 · 2026-12-27 · "+OWNER.email;$("exp").textContent=t.exportRep;bkpLabels();
+$("hmoreLab").textContent=t.eng;$("hmoreName").textContent=engLabel()+(engMeta()?" · "+engMeta():"")+(ENGS.list.length>1?"":"");$("hmore").title=$("hmoreName").textContent;if($("engsec"))$("engsec").innerHTML=engPanelHtml();syncHdrMore();
 setHdr();treeRender();
 }
 
@@ -1084,7 +1135,7 @@ document.addEventListener('click',function(e){
 const T4={ar:{bkp:"نسخة احتياطية",rst:"استعادة من نسخة",bkpMade:"تم إنشاء النسخة: {n} مفتاح. احفظ الملف على Drive أو أي مكان آمن.",bkpFail:"تعذر إنشاء النسخة على المتصفح ده.",rstInvalid:"الملف ده مش نسخة احتياطية صالحة. لم يتغير أي شيء.",rstEmpty:"الملف مفيهوش أي بيانات من التطبيق. لم يتغير أي شيء.",rstSummary:"الملف فيه {e} ارتباط و{n} مفتاح، اتصدّر في {d}، وإصدار التطبيق {v}.",rstWarn:"الاستعادة هتستبدل اللي محفوظ على الجهاز ده. أي ارتباط أو ملاحظة أو علامة مش موجود في الملف هتضيع.",rstConfirm:"تأكيد الاستعادة",rstCancel:"إلغاء",rstDone:"تمت الاستعادة. أعد فتح التطبيق لو البيانات مش ظاهرة.",noneEng:"بدون ارتباطات"},
 en:{bkp:"Backup",rst:"Restore",bkpMade:"Backup created: {n} keys. Keep the file in Drive or somewhere safe.",bkpFail:"Could not create the backup in this browser.",rstInvalid:"That file is not a valid backup. Nothing was changed.",rstEmpty:"The file has no app data. Nothing was changed.",rstSummary:"This file has {e} and {n} keys, exported {d}, app version {v}.",rstWarn:"Restoring replaces what is saved on this device. Anything not in the file will be lost.",rstConfirm:"Confirm restore",rstCancel:"Cancel",rstDone:"Restored. Reopen the app if the data does not show.",noneEng:"no engagements"}};
 Object.keys(T4.ar).forEach(k=>{T.ar[k]=T4.ar[k];T.en[k]=T4.en[k]});
-const APPVER="v3.49 · 2026-12-27",BKPFMT="ifrs-isa-backup";
+const APPVER="v3.51 · 2026-12-27",BKPFMT="ifrs-isa-backup";
 let pendingBkp=null;
 function bkpKeys(){const out=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf("ifrs-isa-")===0)out.push(k)}}catch(e){}return out.sort()}
 function buildBackup(){const keys={},list=bkpKeys();list.forEach(function(k){keys[k]=localStorage.getItem(k)});
@@ -1347,7 +1398,9 @@ function thmBtn(){const d=effTheme()=="dark",l=T[lang][d?"thmLight":"thmDark"];
 function applyTheme(){const st=storedTheme(),r=document.documentElement;
  r.setAttribute("data-theme",st||effTheme());
  const b=document.getElementById("thm");if(b)b.outerHTML=thmBtn()}
-function setHdr(){const h=document.querySelector("header");
+function qph(t){try{return matchMedia("(max-width:760px)").matches?(t.phs||t.ph):t.ph}catch(e){return t.ph}}
+function setHdr(){try{const q=document.getElementById("q");if(q&&typeof T!=="undefined")q.placeholder=qph(T[lang])}catch(e){}
+ const h=document.querySelector("header");
  if(h)document.documentElement.style.setProperty("--hdr",h.offsetHeight+"px")}
 (function(){const wire=function(){const h=document.querySelector("header");if(!h)return;
  if(window.ResizeObserver)try{new ResizeObserver(setHdr).observe(h)}catch(e){}
