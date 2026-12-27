@@ -327,6 +327,129 @@ header{padding:var(--g) 0}
   header{position:relative}
   #hmoreBody.open{position:absolute;top:100%;inset-inline-start:22px;width:min(430px,90vw);max-height:min(70vh,calc(100dvh - 84px));overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 34px rgba(0,0,0,.18);padding:12px;z-index:40}
 }
+/* ===== v3.36: professional restyle - one scale, one accent, quieter surfaces ===== */
+:root{
+ --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;
+ --t0:11px;--t1:12px;--t2:13px;--t3:14px;--t4:15px;--t5:17px;--t6:21px;
+ --r1:8px;--r2:12px;
+ --bg:#fcfcfc;--card:#f4f4f4;--ink:#171717;--mute:#6b6b68;--line:#e6e6e4;--pri:#4b3fc4;--on:#fff;
+ --warn:#fbf4dc;--ok:#e9f3ea;--bad:#fbe9ec;
+ --sh:0 12px 30px rgba(0,0,0,.10);--sh2:none;
+}
+:root[data-theme=dark]{
+ --bg:#161616;--card:#1e1e1e;--ink:#ececec;--mute:#9b9b98;--line:#2c2c2c;--pri:#a99bf5;--on:#141414;
+ --warn:#332c18;--ok:#1b2a20;--bad:#33202a;
+ --sh:0 12px 30px rgba(0,0,0,.5);--sh2:none;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){
+ --bg:#161616;--card:#1e1e1e;--ink:#ececec;--mute:#9b9b98;--line:#2c2c2c;--pri:#a99bf5;--on:#141414;
+ --warn:#332c18;--ok:#1b2a20;--bad:#33202a;
+ --sh:0 12px 30px rgba(0,0,0,.5);--sh2:none;
+}}
+/* type */
+body{font-size:var(--t4);line-height:1.7}
+header{border-bottom:1px solid var(--line);padding:var(--s2) 0}
+h1{font-size:var(--t6);line-height:1.35;font-weight:700;margin:0 0 var(--s1);letter-spacing:-.005em}
+h2{font-size:var(--t2);font-weight:700;margin:var(--s5) 0 var(--s2);padding-bottom:var(--s1);border-bottom:1px solid var(--line);letter-spacing:.01em}
+h3{font-size:var(--t3);font-weight:600;margin:var(--s4) 0 var(--s1)}
+.mute{font-size:var(--t2)}
+.sec{margin:0 0 var(--s4)}
+/* document pane: title, then the sheet and index line, then the body */
+#m>h1+.mute,#m>.srcbox+.mute{font-size:var(--t2);color:var(--mute);margin:0 0 var(--s4);padding-bottom:var(--s3);border-bottom:1px solid var(--line);letter-spacing:.01em}
+#m>.srcbox{margin:0 0 var(--s1)}
+/* surfaces */
+.card{background:var(--bg);border:1px solid var(--line);border-radius:var(--r2);padding:var(--s3) var(--s4);margin:var(--s2) 0;box-shadow:none}
+.box{border-radius:var(--r1);padding:var(--s2) var(--s3);font-size:var(--t2);margin:var(--s2) 0}
+.chip{border-radius:6px;font-size:var(--t0);padding:1px var(--s2)}
+.chip.p{font-size:var(--t0);padding:1px 6px}
+.tag{font-size:var(--t0);border-radius:4px;padding:0 5px;color:var(--mute);border:1px solid var(--line)}
+.opanel,.notebox,.frm{border:1px solid var(--line);border-radius:var(--r2);background:var(--card);padding:var(--s3) var(--s4)}
+.orow{padding:var(--s2) 0;border-bottom:1px solid var(--line)}
+.nlist{border-top:1px solid var(--line);padding-top:var(--s1);margin-top:var(--s2)}
+/* procedure rows */
+.prow{gap:var(--s3)}
+.prow>.pcard{border-inline-start:1px solid var(--line);padding:var(--s3) var(--s4)}
+.prow.done>.pcard{background:var(--card);border-inline-start-color:var(--line)}
+.prow.done .pclink b{opacity:.62}
+.pclink b{font-size:var(--t4);font-weight:600;line-height:1.6}
+.pstar{font-size:var(--t1);color:var(--mute);margin-inline-end:var(--s1);font-weight:400}
+.pfoot{margin-top:var(--s2);padding-top:var(--s2);border-top:1px solid var(--line);gap:var(--s2)}
+.pmeta{font-size:var(--t1)}
+.notebtn{font-size:var(--t1);border-radius:var(--r1);padding:2px var(--s2);gap:var(--s1)}
+.notebtn.has{border-color:var(--line);color:var(--ink);background:var(--bg);font-weight:500;min-width:0}
+.notebtn .nb-ico{font-size:var(--t1);color:var(--mute)}
+/* progress strip: a divider, not a box */
+.pbar{background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;height:auto;padding:var(--s2) 0;margin:var(--s3) 0}
+.pfill{height:4px;background:var(--line);border-radius:99px}
+.pctl{gap:var(--s2)}
+.pctl button{font-size:var(--t1)}
+.ptxt{font-size:var(--t2)}
+/* sheet picker: neutral until it is the selection */
+.dd{margin:var(--s3) 0}
+.ddbtn{border:1px solid var(--line);border-radius:var(--r2);background:var(--card);padding:var(--s2) var(--s3);box-shadow:none;gap:var(--s2)}
+.ddbtn:hover{background:var(--bg)}
+.ddlab{font-size:var(--t0);font-weight:600;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:1px 6px;background:var(--bg)}
+.ddcur{font-size:var(--t4);font-weight:600}
+.ddbtn .ddcar{background:var(--card);color:var(--mute);border:1px solid var(--line);border-radius:6px;width:20px;height:20px;font-size:10px}
+.ddpanel{border:1px solid var(--line);border-radius:var(--r2);box-shadow:var(--sh);padding:var(--s2)}
+.ddrow{border-radius:var(--r1);padding:var(--s2) var(--s3);font-size:var(--t3)}
+.ddrow.hl{background:var(--card)}
+/* tabs */
+#tabs{gap:var(--s1)}
+#tabs>button::before{background:var(--card);border-color:var(--line)}
+#tabs>button{font-size:var(--t2)}
+/* header engagement control */
+#hmore{background:var(--card);border-color:var(--line);border-radius:var(--r2)}
+#hmore .hmore-lab{color:var(--mute);font-weight:600;font-size:var(--t1)}
+#hmore .hmore-name{font-size:var(--t2)}
+#hmore .hmore-car{color:var(--mute)}
+/* sidebar */
+.treehd{border-bottom:1px solid var(--line);padding-bottom:var(--s2)}
+.treehdrow b{font-size:var(--t3);font-weight:700}
+.treesub{font-size:var(--t0);color:var(--mute)}
+.treetools button{font-size:var(--t0);padding:var(--s1) var(--s2);border-radius:var(--r1);background:none}
+.tnode{font-size:var(--t1);padding:var(--s1) var(--s1);border-radius:var(--r1)}
+.tnode:hover{background:var(--card)}
+.tnode.sel{background:var(--card);font-weight:700}
+.tcar{color:var(--mute)}
+.tidx{color:var(--mute);font-weight:600;font-size:var(--t0)}
+.tcnt{font-size:var(--t0)}
+.tleaf{font-size:var(--t0);padding:var(--s1) 6px;border-radius:6px}
+.tleaf:hover{background:var(--card)}
+.tmark{color:var(--mute);font-size:var(--t0)}
+.tcode{font-size:var(--t0)}
+.treefoot{font-size:var(--t0);line-height:1.6}
+/* engagement panel */
+.engttl{font-size:var(--t1);color:var(--mute);font-weight:600;letter-spacing:.01em}
+button.engrow{border:1px solid var(--line);background:var(--bg);border-radius:var(--r1);padding:var(--s2) var(--s3);min-height:40px}
+button.engrow.on{border-color:var(--pri);background:var(--card)}
+.engdot{color:var(--pri);font-size:9px}
+button.engrow b{font-size:var(--t3)}
+button.engrow .engsub{font-size:var(--t0)}
+.engacts{gap:var(--s2);margin-top:var(--s3)}
+.engacts button{font-size:var(--t1);border-radius:var(--r1);padding:0 var(--s3);min-height:36px}
+.engacts [data-engnew]{background:var(--pri);border-color:var(--pri);color:var(--on);font-weight:600}
+.engacts button.armed{background:var(--bad);border-color:var(--bad);color:var(--ink)}
+.engmsg{font-size:var(--t1)}
+.engform{border:1px solid var(--line);border-radius:var(--r1);padding:var(--s3);background:var(--bg)}
+.engform label{font-size:var(--t1);color:var(--mute)}
+/* misc controls */
+.cp{border:0;color:var(--mute);opacity:.55;padding:2px 6px}
+.cp:hover{color:var(--ink);opacity:1;border:0}
+details.srcbox summary{border:1px solid var(--line);border-radius:var(--r1);font-size:var(--t1);padding:2px var(--s2)}
+details.srcbox summary:hover{border-color:var(--line);color:var(--ink)}
+.sugbtn{border-color:var(--line);color:var(--ink);font-size:var(--t2)}
+.sugbtn:hover{background:var(--card);color:var(--ink)}
+.pager button{min-width:40px;padding:var(--s1) var(--s2)}
+.ver{font-size:var(--t0);margin-top:var(--s1)}
+.bkprow{gap:var(--s2);margin-top:var(--s3)}
+.bkprow button{font-size:var(--t1);min-height:36px;padding:0 var(--s3)}
+/* empty state */
+.empty{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2);padding:var(--s5) var(--s4);margin:var(--s4) 0;border:1px dashed var(--line);border-radius:var(--r2);background:var(--card)}
+.empty b{font-size:var(--t5);font-weight:700;line-height:1.4}
+.empty p{margin:0;color:var(--mute);font-size:var(--t3);max-width:52ch}
+.empty .pbtn{margin-top:var(--s1);align-self:flex-start;min-height:36px;padding:0 var(--s4);font-size:var(--t2)}
+@media print{body{font-size:11pt;line-height:1.5}header{border-bottom:0}.empty{display:none}}
 </style><script>try{var _th=localStorage.getItem("ifrs-isa-theme-v1");if(_th=="dark"||_th=="light")document.documentElement.setAttribute("data-theme",_th)}catch(_){}</script></head><body>
 <header><div class="tbar"><input id="q" type="search"><div class="tbtns" id="tbtns"></div></div><nav id="tabs"></nav><button id="hmore" type="button" aria-expanded="false" aria-controls="hmoreBody"><span class="hmore-lab" id="hmoreLab"></span><span class="hmore-name" id="hmoreName"></span><span class="hmore-car" aria-hidden="true">▾</span></button><div class="hmore-body" id="hmoreBody"><div id="engsec"></div><div id="engrow" class="engrow"><button id="exp" type="button"></button></div><div id="bkprow" class="bkprow"><button id="bkp" type="button" data-bkp="1"></button><button id="rst" type="button" data-rst="1"></button><input id="bkpfile" type="file" accept="application/json,.json" hidden></div><p id="bkpmsg" class="engmsg bkpmsg" hidden></p><div id="bkpconfirm" hidden></div><div id="ver" class="ver"></div></div></header><div id="shell"><aside id="tree" aria-label="الشيتات والإجراءات"></aside><main id="m"></main></div><section id="rep" aria-hidden="true"></section>
 <script>
@@ -394,7 +517,7 @@ const pc=p=>{const d=doneSet.has(p.id),nt=String(noteText(p.id)).trim(),ed=editi
  return '<div class="prow'+(d?' done':'')+'">'
   +'<label class="tickwrap" title="'+tt.tick+'"><input type="checkbox" class="tick" data-p="'+p.id+'"'+(d?' checked':'')+' aria-label="'+tt.tick+'"></label>'
   +'<div class="card pcard">'
-  +'<a class="pclink" href="#'+encodeURIComponent(p.id)+'"><b><span class="pstar">'+(d?'\u2713':'\u2605')+'</span>'+L(p.name)+'</b></a>'
+  +'<a class="pclink" href="#'+encodeURIComponent(p.id)+'"><b><span class="pstar">'+(d?'\u2713':'')+'</span>'+L(p.name)+'</b></a>'
   +'<div class="pfoot"><a class="pmeta" href="#'+encodeURIComponent(p.id)+'"><span class="pcode">'+pcode(p)+'</span> \u00b7 '+p.assertions.map(a=>a.a).join(' ')+'</a>'
   +'<button type="button" class="notebtn'+(nt?' has':'')+'" data-note="'+escA(p.id)+'" aria-expanded="'+(ed?'true':'false')+'" title="'+escA(tt.myNote)+'" aria-label="'+escA(tt.myNote)+'"><span class="nb-ico">\u270E</span>'+(nt?'<span class="nb-txt">'+prev+'</span>':'')+'</button>'
   +'</div>'
@@ -415,14 +538,14 @@ function render(){
  $("tabs").innerHTML=["P","A","S"].map(k=>`<button data-t="${k}" aria-pressed="${tab==k&&!id&&!q}">${t[k]}</button>`).join("")+`<button id="openbtn" aria-pressed="${openPanel}">${t.openBtn} (${openCount()})</button>`+`<button id="notesbtn" aria-pressed="${notesPanel}">${t.notesBtn} (${noteCount()})</button>`;
  $("tbtns").innerHTML=`<button id="lang" class="ibtn" aria-label="${escA(t.other)}" title="${escA(t.other)}">${lang=="ar"?"EN":"ع"}</button>`+thmBtn();
  const s=byId(id),p=D.P.find(x=>x.id==id),as=A[id.replace("as:","")];let h;
- if(q){const w=norm(q).split(/\s+/);const r=idx.filter(([o,x])=>w.every(y=>x.includes(y))).map(x=>x[0]);h=r.slice(0,60).map(o=>o.sections?sc(o):pc(o)).join("")||`<p>${t.none}</p>`}
+ if(q){const w=norm(q).split(/\s+/);const r=idx.filter(([o,x])=>w.every(y=>x.includes(y))).map(x=>x[0]);h=r.slice(0,60).map(o=>o.sections?sc(o):pc(o)).join("")||emptyHtml("search",t)}
  else if(s){h=`<h1>${s.id}: ${L(s.title)}</h1>${bd(s)}<p class="mute">${t.stat}: ${L(s.status)}<br>${t.eff}: ${L(s.effective)}</p><a href="${s.url}" target="_blank" rel="noopener">${t.src}</a>`+s.sections.map(x=>sec(L(x.h)+(x.para?`<span class="chip p">§ ${x.para}</span>`:""),ul(L(x.items)))).join("")+sec(t.cov,stdLinks(s))+progBtn(s.id)+pager("s",s.id)}
  else if(p){const dd=doneSet.has(p.id),stt=stateOf(p.id),sts=L(p.steps)||[];h='<div class="prow'+(dd?' done':'')+'"><label class="tickwrap"><input type="checkbox" class="tick" data-p="'+p.id+'"'+(dd?' checked':'')+' aria-label="'+t.tick+'"></label>'+'<span class="mute">'+t.tick+'</span></div>'+`<h1>${L(p.name)}</h1><p class="mute">${pcode(p)} · ${L(p.area)} · ${stt=="done"?t.stDone:stt=="prog"?t.stProg:t.stNew}</p>`+(p.note?`<div class="box warn"><b>${t.note}:</b> ${L(p.note)}</div>`:"")+sec(t.goal,`<div>${L(p.text)}</div>`)+sec(t.steps,`<ol class="steps">${sts.map((x,i)=>`<li${stepDone(p.id,i)?' class="on"':''}><label class="steprow"><input type="checkbox" class="steptick" data-p="${escA(p.id)}" data-i="${i}"${stepDone(p.id,i)?' checked':''}><span>${x}</span></label></li>`).join("")}</ol>`)+sec(t.evidence,`<div>${L(p.evidence)}</div>`)+sec(t.asr,p.assertions.map(a=>`<h3>${A[a.a][lang=="ar"?0:1]} (${a.a})</h3><div>${L(a.why)}</div>`).join(""))+(p.sheetLetters?`<p class="mute">${t.letters}: ${p.sheetLetters}</p>`:"")+sec(t.refs,refChips(p))+progBtn(p.id)+pager("p",p.id)+delBtn(p)+(function(){const nv=noteText(p.id);return `<div class="notebox${nv.trim()?" filled":""}"><div class="notehead"><b>${t.myNote}</b><span class="notehint">${t.noteHint}</span></div><textarea class="pnote" data-p="${escA(p.id)}" rows="3" placeholder="${escA(t.notePh)}">${esc(nv)}</textarea></div>`})()}
  else if(as&&USED(id.replace("as:",""))){const k=id.replace("as:","");const stds=D.S.filter(x=>(x.assertions||[]).some(a=>a.a==k));h=`<h1>${as[lang=="ar"?0:1]} (${k})</h1><p>${as[lang=="ar"?2:3]}</p>`+(stds.length?sec(t.asStd,stds.map(x=>lk(x.id,`<b>${x.id}</b><div class="mute">${L(x.title)}</div>`)).join("")):"")+sec(t.asProcs,D.P.filter(x=>x.assertions.some(a=>a.a==k)).map(pc).join("")||`<p class="mute">—</p>`)}
  else if(tab=="A")h=Object.keys(A).filter(USED).map(k=>lk("as:"+k,`<b>${A[k][lang=="ar"?0:1]} (${k})</b><div class="mute">${A[k][lang=="ar"?2:3]}</div>`)).join("");
- else if(tab=="S"){const g=[...new Set(D.S.map(x=>x.group))];h=`<div>${["all",...g].map(x=>`<button data-g="${x}" aria-pressed="${grp==x}">${x=="all"?t.all:x}</button>`).join("")}</div>`+D.S.filter(x=>grp=="all"||x.group==grp).map(sc).join("")}
- else{const pool=grp=='all'?D.P:D.P.filter(x=>x.sheet==grp);const dn=pool.filter(x=>doneSet.has(x.id)).length,tot=pool.length,pct=tot?Math.round(dn*100/tot):0;const shown=openOnly?pool.filter(x=>isOpen(x.id)):pool;if(grp=='all'){h='<div class="ptools">'+ddHtml(t)+'</div>'}else{h='<div class="ptools">'+ddHtml(t)+addBtn(t,'obar-desk')+'<div class="pbar"><div class="ptxt"><b>'+dn+' '+t.doneOf+' '+tot+' ('+pct+'%)</b></div>'+'<div class="pfill"><i style="width:'+pct+'%"></i></div>'+'<div class="pctl"><button data-o="1" aria-pressed="'+openOnly+'">'+(openOnly?t.showAll:t.openOnly)+'</button>'+'<button data-clear="'+grp+'">'+t.clearSheet+'</button></div></div></div>'+addBtn(t,'obar-mob')+pager("sh",grp)+shown.map(pc).join('')}}
- if(openPanel)h=panelHtml()+h;if(notesPanel)h=notesHtml()+h;$("m").innerHTML=h;if(tab=="P"&&ddOpen){const _q=$("ddq");if(_q){try{_q.focus({preventScroll:true})}catch(_){_q.focus()}ddFilter()}}const _v=$("ver");if(_v)_v.textContent="v3.35 · 2026-12-27 · "+OWNER.email;$("exp").textContent=t.exportRep;bkpLabels();
+ else if(tab=="S"){const g=[...new Set(D.S.map(x=>x.group))];const sg=g.includes(grp)?grp:"all";h=`<div>${["all",...g].map(x=>`<button data-g="${x}" aria-pressed="${sg==x}">${x=="all"?t.all:x}</button>`).join("")}</div>`+D.S.filter(x=>sg=="all"||x.group==sg).map(sc).join("")}
+ else{const pool=grp=='all'?D.P:D.P.filter(x=>x.sheet==grp);const dn=pool.filter(x=>doneSet.has(x.id)).length,tot=pool.length,pct=tot?Math.round(dn*100/tot):0;const shown=openOnly?pool.filter(x=>isOpen(x.id)):pool;if(grp=='all'){h='<div class="ptools">'+ddHtml(t)+'</div>'}else{h='<div class="ptools">'+ddHtml(t)+addBtn(t,'obar-desk')+'<div class="pbar"><div class="ptxt"><b>'+dn+' '+t.doneOf+' '+tot+' ('+pct+'%)</b></div>'+'<div class="pfill"><i style="width:'+pct+'%"></i></div>'+'<div class="pctl"><button data-o="1" aria-pressed="'+openOnly+'">'+(openOnly?t.showAll:t.openOnly)+'</button>'+'<button data-clear="'+grp+'">'+t.clearSheet+'</button></div></div></div>'+addBtn(t,'obar-mob')+pager("sh",grp)+(shown.length?shown.map(pc).join(''):emptyHtml(pool.length?'open':'sheet',t))}}
+ if(openPanel)h=panelHtml()+h;if(notesPanel)h=notesHtml()+h;$("m").innerHTML=h;if(tab=="P"&&ddOpen){const _q=$("ddq");if(_q){try{_q.focus({preventScroll:true})}catch(_){_q.focus()}ddFilter()}}const _v=$("ver");if(_v)_v.textContent="v3.36 · 2026-12-27 · "+OWNER.email;$("exp").textContent=t.exportRep;bkpLabels();
 $("hmoreLab").textContent=t.eng;$("hmoreName").textContent=engLabel()+(engMeta()?" · "+engMeta():"")+(ENGS.list.length>1?"":"");if($("engsec"))$("engsec").innerHTML=engPanelHtml();syncHdrMore();
 setHdr();treeRender();
 }
@@ -706,7 +829,7 @@ document.addEventListener('click',function(e){
 const T4={ar:{bkp:"نسخة احتياطية",rst:"استعادة من نسخة",bkpMade:"تم إنشاء النسخة: {n} مفتاح. احفظ الملف على Drive أو أي مكان آمن.",bkpFail:"تعذر إنشاء النسخة على المتصفح ده.",rstInvalid:"الملف ده مش نسخة احتياطية صالحة. لم يتغير أي شيء.",rstEmpty:"الملف مفيهوش أي بيانات من التطبيق. لم يتغير أي شيء.",rstSummary:"الملف فيه {e} ارتباط و{n} مفتاح، اتصدّر في {d}، وإصدار التطبيق {v}.",rstWarn:"الاستعادة هتستبدل اللي محفوظ على الجهاز ده. أي ارتباط أو ملاحظة أو علامة مش موجود في الملف هتضيع.",rstConfirm:"تأكيد الاستعادة",rstCancel:"إلغاء",rstDone:"تمت الاستعادة. أعد فتح التطبيق لو البيانات مش ظاهرة.",noneEng:"بدون ارتباطات"},
 en:{bkp:"Backup",rst:"Restore",bkpMade:"Backup created: {n} keys. Keep the file in Drive or somewhere safe.",bkpFail:"Could not create the backup in this browser.",rstInvalid:"That file is not a valid backup. Nothing was changed.",rstEmpty:"The file has no app data. Nothing was changed.",rstSummary:"This file has {e} and {n} keys, exported {d}, app version {v}.",rstWarn:"Restoring replaces what is saved on this device. Anything not in the file will be lost.",rstConfirm:"Confirm restore",rstCancel:"Cancel",rstDone:"Restored. Reopen the app if the data does not show.",noneEng:"no engagements"}};
 Object.keys(T4.ar).forEach(k=>{T.ar[k]=T4.ar[k];T.en[k]=T4.en[k]});
-const APPVER="v3.35 · 2026-12-27",BKPFMT="ifrs-isa-backup";
+const APPVER="v3.36 · 2026-12-27",BKPFMT="ifrs-isa-backup";
 let pendingBkp=null;
 function bkpKeys(){const out=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf("ifrs-isa-")===0)out.push(k)}}catch(e){}return out.sort()}
 function buildBackup(){const keys={},list=bkpKeys();list.forEach(function(k){keys[k]=localStorage.getItem(k)});
@@ -993,6 +1116,21 @@ document.addEventListener("click",function(e){
 document.addEventListener("keydown",function(e){
  if(e.key!="Escape"||!hdrOpen)return;
  hdrOpen=false;syncHdrMore();
+});
+
+/* ===== v3.36: empty states ===== */
+const T6={ar:{eSearch:"مفيش نتائج للبحث ده",eSearchHint:"جرّب كلمة تانية أو رقم معيار، أو امسح البحث وابدأ من القائمة.",eSearchBtn:"امسح البحث",eSheet:"الشيت ده مفيهوش إجراءات",eSheetHint:"اختار شيت تاني من الشريط الجانبي، أو اعرض كل الإجراءات.",eSheetBtn:"كل الإجراءات",eOpen:"مفيش إجراءات مفتوحة في الشيت ده",eOpenHint:"كل الإجراءات هنا متعلّمة كمنفذة.",eOpenBtn:"اعرض كل الإجراءات"},
+en:{eSearch:"Nothing matches that search",eSearchHint:"Try another word or a standard number, or clear the search and start from the list.",eSearchBtn:"Clear search",eSheet:"No procedures in this sheet",eSheetHint:"Pick another sheet in the sidebar, or show every procedure.",eSheetBtn:"All procedures",eOpen:"No open procedures in this sheet",eOpenHint:"Every procedure here is marked done.",eOpenBtn:"Show all procedures"}};
+Object.keys(T6.ar).forEach(function(k){T.ar[k]=T6.ar[k];T.en[k]=T6.en[k]});
+function emptyHtml(kind,t){t=t||T[lang];
+ var m=kind=="search"?[t.eSearch,t.eSearchHint,t.eSearchBtn,'data-emptyclear="1"']
+      :kind=="open"?[t.eOpen,t.eOpenHint,t.eOpenBtn,'data-emptyopen="1"']
+      :[t.eSheet,t.eSheetHint,t.eSheetBtn,'data-emptysheet="1"'];
+ return '<div class="empty"><b>'+esc(m[0])+'</b><p>'+esc(m[1])+'</p><button type="button" class="pbtn" '+m[3]+'>'+esc(m[2])+'</button></div>'}
+document.addEventListener("click",function(e){
+ if(e.target.closest("[data-emptyclear]")){var q=document.getElementById("q");if(q)q.value="";render();if(q)try{q.focus()}catch(_){};return}
+ if(e.target.closest("[data-emptysheet]")){ddPick("all");return}
+ if(e.target.closest("[data-emptyopen]")){openOnly=false;render();return}
 });
 
 
