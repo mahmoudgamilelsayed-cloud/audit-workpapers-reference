@@ -270,21 +270,24 @@ header{padding:var(--g) 0}
 .engform .engsave{width:100%;min-height:48px;margin-top:10px;font-size:15px}
 .engform .engcancel{width:100%;min-height:44px;margin-top:6px;border:0;background:none;color:var(--mute);font-size:13px}
 
-/* ===== v3.33: desktop shell (CaseWare-style tree + document pane) ===== */
+/* ===== v3.34: desktop shell (CaseWare-style tree + document pane, fills the screen) ===== */
 #tree{display:none}
-@media (min-width:1100px){
- body{max-width:none;margin:0;padding:0}
- header{max-width:none;padding:10px 22px 12px;display:grid;grid-template-columns:minmax(260px,520px) minmax(0,1fr);column-gap:18px;align-items:start;border-bottom:1px solid var(--line)}
- .tbar{grid-column:1;grid-row:1}
- #tabs{grid-column:2;grid-row:1;align-self:center;margin-top:0}
- #hmore{grid-column:1;grid-row:2;display:flex;align-items:center;gap:8px;width:100%;margin-top:8px;padding:8px 11px;font:inherit;font-size:13px;line-height:1.5;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--mute);text-align:start;cursor:pointer}
+@media screen and (min-width:1100px){
+ html,body{height:100%}
+ body{max-width:none;margin:0;padding:0;overflow:hidden;display:flex;flex-direction:column;min-height:0}
+ header{flex:0 0 auto;position:static;max-width:none;padding:10px 22px 10px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+ .tbar{flex:1 1 320px;min-width:0;margin:0}
+ #q{width:100%}
+ #tabs{flex:0 0 auto;margin:0;flex-wrap:wrap}
+ #hmore{flex:0 1 380px;width:auto;min-width:220px;margin:0;display:flex;align-items:center;gap:8px;padding:8px 11px;font:inherit;font-size:13px;line-height:1.5;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--mute);text-align:start;cursor:pointer}
  .hmore-body{display:none}
  .hmore-body.open{display:block}
- #hmoreBody{grid-column:1;grid-row:3}
- #hmoreBody.open{position:absolute;top:100%;inset-inline-start:22px;width:min(430px,90vw);background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 34px rgba(0,0,0,.14);padding:12px;z-index:40;max-height:70vh;overflow:auto}
- #shell{display:grid;grid-template-columns:300px minmax(0,1fr);align-items:start}
- #tree{display:flex;flex-direction:column;gap:8px;position:sticky;top:var(--hdr,120px);max-height:calc(100vh - var(--hdr,120px));overflow:auto;border-inline-end:1px solid var(--line);background:var(--card);padding:12px 10px 16px;box-sizing:border-box}
- #m{padding:22px 28px 80px;min-width:0;max-width:900px}
+ #hmoreBody{position:absolute;top:100%;inset-inline-start:22px;width:min(430px,90vw);z-index:40}
+ #hmoreBody.open{display:block;position:absolute;top:100%;inset-inline-start:22px;width:min(430px,90vw);background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 34px rgba(0,0,0,.18);padding:12px;z-index:40;max-height:70vh;overflow:auto}
+ #shell{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:300px minmax(0,1fr);align-items:stretch}
+ #tree{display:flex;flex-direction:column;gap:8px;position:static;height:100%;min-height:0;overflow:auto;border-inline-end:1px solid var(--line);background:var(--card);padding:12px 10px 16px;box-sizing:border-box}
+ #m{height:100%;min-height:0;overflow:auto;max-width:none;padding:22px 34px 64px;box-sizing:border-box}
+ .ptools{top:0}
  .treehd{display:flex;flex-direction:column;gap:2px;padding:0 4px 8px;border-bottom:1px solid var(--line)}
  .treehd b{font-size:13px}
  .treesub{font-size:11px;color:var(--mute)}
@@ -307,6 +310,7 @@ header{padding:var(--g) 0}
  .tlt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
  .treefoot{margin-top:auto;padding:8px 4px 0;border-top:1px solid var(--line);font-size:11px;color:var(--mute);line-height:1.6}
 }
+@media screen and (min-width:1400px){ #m{padding-inline:56px} }
 </style><script>try{var _th=localStorage.getItem("ifrs-isa-theme-v1");if(_th=="dark"||_th=="light")document.documentElement.setAttribute("data-theme",_th)}catch(_){}</script></head><body>
 <header><div class="tbar"><input id="q" type="search"><div class="tbtns" id="tbtns"></div></div><nav id="tabs"></nav><button id="hmore" type="button" aria-expanded="false" aria-controls="hmoreBody"><span class="hmore-lab" id="hmoreLab"></span><span class="hmore-name" id="hmoreName"></span><span class="hmore-car" aria-hidden="true">▾</span></button><div class="hmore-body" id="hmoreBody"><div id="engsec"></div><div id="engrow" class="engrow"><button id="exp" type="button"></button></div><div id="bkprow" class="bkprow"><button id="bkp" type="button" data-bkp="1"></button><button id="rst" type="button" data-rst="1"></button><input id="bkpfile" type="file" accept="application/json,.json" hidden></div><p id="bkpmsg" class="engmsg bkpmsg" hidden></p><div id="bkpconfirm" hidden></div><div id="ver" class="ver"></div></div></header><div id="shell"><aside id="tree" aria-label="الشيتات والإجراءات"></aside><main id="m"></main></div><section id="rep" aria-hidden="true"></section>
 <script>
@@ -402,7 +406,7 @@ function render(){
  else if(tab=="A")h=Object.keys(A).filter(USED).map(k=>lk("as:"+k,`<b>${A[k][lang=="ar"?0:1]} (${k})</b><div class="mute">${A[k][lang=="ar"?2:3]}</div>`)).join("");
  else if(tab=="S"){const g=[...new Set(D.S.map(x=>x.group))];h=`<div>${["all",...g].map(x=>`<button data-g="${x}" aria-pressed="${grp==x}">${x=="all"?t.all:x}</button>`).join("")}</div>`+D.S.filter(x=>grp=="all"||x.group==grp).map(sc).join("")}
  else{const pool=grp=='all'?D.P:D.P.filter(x=>x.sheet==grp);const dn=pool.filter(x=>doneSet.has(x.id)).length,tot=pool.length,pct=tot?Math.round(dn*100/tot):0;const shown=openOnly?pool.filter(x=>isOpen(x.id)):pool;if(grp=='all'){h='<div class="ptools">'+ddHtml(t)+'</div>'}else{h='<div class="ptools">'+ddHtml(t)+addBtn(t,'obar-desk')+'<div class="pbar"><div class="ptxt"><b>'+dn+' '+t.doneOf+' '+tot+' ('+pct+'%)</b></div>'+'<div class="pfill"><i style="width:'+pct+'%"></i></div>'+'<div class="pctl"><button data-o="1" aria-pressed="'+openOnly+'">'+(openOnly?t.showAll:t.openOnly)+'</button>'+'<button data-clear="'+grp+'">'+t.clearSheet+'</button></div></div></div>'+addBtn(t,'obar-mob')+pager("sh",grp)+shown.map(pc).join('')}}
- if(openPanel)h=panelHtml()+h;if(notesPanel)h=notesHtml()+h;$("m").innerHTML=h;if(tab=="P"&&ddOpen){const _q=$("ddq");if(_q){try{_q.focus({preventScroll:true})}catch(_){_q.focus()}ddFilter()}}const _v=$("ver");if(_v)_v.textContent="v3.33 · 2026-12-26 · "+OWNER.email;$("exp").textContent=t.exportRep;bkpLabels();
+ if(openPanel)h=panelHtml()+h;if(notesPanel)h=notesHtml()+h;$("m").innerHTML=h;if(tab=="P"&&ddOpen){const _q=$("ddq");if(_q){try{_q.focus({preventScroll:true})}catch(_){_q.focus()}ddFilter()}}const _v=$("ver");if(_v)_v.textContent="v3.34 · 2026-12-26 · "+OWNER.email;$("exp").textContent=t.exportRep;bkpLabels();
 $("hmoreLab").textContent=t.eng;$("hmoreName").textContent=engLabel()+(engMeta()?" · "+engMeta():"")+(ENGS.list.length>1?"":"");if($("engsec"))$("engsec").innerHTML=engPanelHtml();syncHdrMore();
 setHdr();treeRender();
 }
@@ -514,7 +518,7 @@ function buildReport(){
  const pct=tot.t?Math.round(tot.d*100/tot.t):0;
  const _ae=activeEng(),eng=engLabel(_ae),prep=engAuditor(_ae)||(prepName||"").trim()||"—";
  const engYear=String((_ae&&_ae.yearEnd)||"").trim();
- const stamp=nowStamp(),ver="v3.33 · 2026-12-26",byName="",byLbl=(lang=="ar"?"إعداد التطبيق":"App prepared by");
+ const stamp=nowStamp(),ver="v3.34 · 2026-12-26",byName="",byLbl=(lang=="ar"?"إعداد التطبيق":"App prepared by");
  const blocks=[];
  blocks.push({html:'<div class="cover"><div class="ct">'+esc(t.repSub)+'</div>'+
   '<table class="kv"><tr><th>'+esc(t.repEng)+'</th><td><b>'+esc(eng)+'</b></td></tr>'+
@@ -686,7 +690,7 @@ document.addEventListener('click',function(e){
 const T4={ar:{bkp:"نسخة احتياطية",rst:"استعادة من نسخة",bkpMade:"تم إنشاء النسخة: {n} مفتاح. احفظ الملف على Drive أو أي مكان آمن.",bkpFail:"تعذر إنشاء النسخة على المتصفح ده.",rstInvalid:"الملف ده مش نسخة احتياطية صالحة. لم يتغير أي شيء.",rstEmpty:"الملف مفيهوش أي بيانات من التطبيق. لم يتغير أي شيء.",rstSummary:"الملف فيه {e} ارتباط و{n} مفتاح، اتصدّر في {d}، وإصدار التطبيق {v}.",rstWarn:"الاستعادة هتستبدل اللي محفوظ على الجهاز ده. أي ارتباط أو ملاحظة أو علامة مش موجود في الملف هتضيع.",rstConfirm:"تأكيد الاستعادة",rstCancel:"إلغاء",rstDone:"تمت الاستعادة. أعد فتح التطبيق لو البيانات مش ظاهرة.",noneEng:"بدون ارتباطات"},
 en:{bkp:"Backup",rst:"Restore",bkpMade:"Backup created: {n} keys. Keep the file in Drive or somewhere safe.",bkpFail:"Could not create the backup in this browser.",rstInvalid:"That file is not a valid backup. Nothing was changed.",rstEmpty:"The file has no app data. Nothing was changed.",rstSummary:"This file has {e} and {n} keys, exported {d}, app version {v}.",rstWarn:"Restoring replaces what is saved on this device. Anything not in the file will be lost.",rstConfirm:"Confirm restore",rstCancel:"Cancel",rstDone:"Restored. Reopen the app if the data does not show.",noneEng:"no engagements"}};
 Object.keys(T4.ar).forEach(k=>{T.ar[k]=T4.ar[k];T.en[k]=T4.en[k]});
-const APPVER="v3.33 · 2026-12-26",BKPFMT="ifrs-isa-backup";
+const APPVER="v3.34 · 2026-12-26",BKPFMT="ifrs-isa-backup";
 let pendingBkp=null;
 function bkpKeys(){const out=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf("ifrs-isa-")===0)out.push(k)}}catch(e){}return out.sort()}
 function buildBackup(){const keys={},list=bkpKeys();list.forEach(function(k){keys[k]=localStorage.getItem(k)});
@@ -738,7 +742,7 @@ document.addEventListener("click",function(e){
  if(e.target.closest("[data-bkpcancel]")){pendingBkp=null;bkpConfirm("");return}
 });
 (function(){const f=$("bkpfile");if(f)f.addEventListener("change",function(){handleBackupFile(this.files&&this.files[0])})})();
-/* ===== v3.33: desktop tree pane ===== */
+/* ===== v3.34: desktop tree pane ===== */
 const T5={ar:{treeAll:"فتح الكل",treeNone:"غلق الكل",treeTitle:"الشيتات والإجراءات",treeFoot:"الإجراءات",treeOpen:"المفتوح",treeNotes:"ملاحظات"},
 en:{treeAll:"Expand all",treeNone:"Collapse all",treeTitle:"Sheets and procedures",treeFoot:"procedures",treeOpen:"Open",treeNotes:"Notes"}};
 Object.keys(T5.ar).forEach(k=>{T.ar[k]=T5.ar[k];T.en[k]=T5.en[k]});
@@ -770,7 +774,7 @@ function treeHtml(){
  h+='<div class="treefoot">'+esc(t.treeFoot)+': '+D.P.length+' · '+esc(t.treeOpen)+' ('+openCount()+') · '+esc(t.treeNotes)+' ('+noteCount()+')</div>';
  return h;
 }
-function treeRender(){const el=$("tree");if(!el)return;el.innerHTML=treeHtml()}
+function treeRender(){const el=$("tree");if(!el)return;el.innerHTML=treeHtml();const sel=el.querySelector(".tleaf.sel");if(!sel||!el.offsetParent)return;const r=sel.getBoundingClientRect(),b=el.getBoundingClientRect();if(r.top<b.top+40||r.bottom>b.bottom-12){el.scrollTop+=(r.top-b.top)-(b.height/2-r.height/2)}}
 document.addEventListener("click",function(e){
  const car=e.target.closest("[data-tcar]"),node=e.target.closest("[data-tsheet]");
  if(car&&node){const sh=node.getAttribute("data-tsheet");if(TREE.open.has(sh))TREE.open.delete(sh);else TREE.open.add(sh);treeRender();return}
