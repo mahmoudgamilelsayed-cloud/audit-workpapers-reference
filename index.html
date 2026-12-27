@@ -743,6 +743,23 @@ header .tbar{--x:0}
  .tbar{flex:1 1 0%!important;min-width:0}
  #hmore{flex:0 0 auto!important}
 }
+
+/* v3.55: the engagement name is back in the phone header: a compact pill that truncates instead of squeezing the search */
+@media screen and (max-width:760px){
+ #hmore{flex:0 0 auto!important;width:auto!important;min-width:0!important;max-width:110px;height:36px;padding:0 8px;margin:0;border-radius:10px;
+   display:inline-flex;align-items:center;justify-content:flex-start;gap:5px;background:#21324B;border:1px solid #3A4C68}
+ #hmore::before{content:"";width:7px;height:7px;border-radius:50%;background:#C9A45C;flex:none}
+ #hmore .hmore-lab{display:none}
+ #hmore .hmeta{display:none}
+ #hmore .hmore-name{display:block;order:0;flex:0 1 auto;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+   font-size:11.5px;line-height:1;font-weight:600;color:#F6F3EC}
+ #hmore .hmore-car{display:inline;order:1;flex:none;margin:0;font-size:9px;line-height:1;color:#D8B871}
+}
+@media screen and (max-width:389px){
+ #hmore{max-width:88px;padding:0 6px;gap:4px}
+ .tbar #q{font-size:11.5px!important;padding:0 5px!important}
+ #hmore .hmore-name{font-size:11px}
+}
 </style><script>try{var _th=localStorage.getItem("ifrs-isa-theme-v1");if(_th=="dark"||_th=="light")document.documentElement.setAttribute("data-theme",_th)}catch(_){}</script></head><body>
 <header><div class="tbar"><div class="hbrand"><svg viewBox="0 0 1000 1000" aria-hidden="true" focusable="false"><rect width="1000" height="1000" rx="220" fill="#12243F"/><path fill="#C9A45C" d="M201 201H719V331H331V719H201Z"/><path fill="#F6F3EC" d="M799 799H281V669H669V281H799Z"/><rect x="425" y="425" width="150" height="150" fill="#C9A45C"/></svg><span class="hbtxt"><span class="hbn">محكم</span><span class="hbtag">أوراق عمل المراجعة</span></span></div><input id="q" type="search"><div class="tbtns" id="tbtns"></div></div><nav id="tabs"></nav><button id="hmore" type="button" aria-expanded="false" aria-controls="hmoreBody"><span class="hmore-lab" id="hmoreLab"></span><span class="hmore-name" id="hmoreName"></span><span class="hmore-car" aria-hidden="true">▾</span></button><div class="hmore-body" id="hmoreBody"><div id="engsec"></div><div id="engrow" class="engrow"><button id="exp" type="button"></button></div><div id="bkprow" class="bkprow"><button id="bkp" type="button" data-bkp="1"></button><button id="rst" type="button" data-rst="1"></button><input id="bkpfile" type="file" accept="application/json,.json" hidden></div><p id="bkpmsg" class="engmsg bkpmsg" hidden></p><div id="bkpconfirm" hidden></div><div id="ver" class="ver"></div></div></header><div id="shell"><aside id="tree" aria-label="الشيتات والإجراءات"></aside><main id="m"></main></div><section id="rep" aria-hidden="true"></section>
 <script>
@@ -842,8 +859,8 @@ function render(){
  else{const pool=grp=='all'?D.P:D.P.filter(x=>x.sheet==grp);const dn=pool.filter(x=>doneSet.has(x.id)).length,tot=pool.length,pct=tot?Math.round(dn*100/tot):0;const shown=openOnly?pool.filter(x=>isOpen(x.id)):pool;if(grp=='all'){h='<div class="ptools">'+ddHtml(t)+'</div>'}else{h='<div class="ptools">'+ddHtml(t)+addBtn(t,'obar-desk')+'<div class="pbar"><div class="ptxt"><b>'+dn+' '+t.doneOf+' '+tot+' ('+pct+'%)</b></div>'+'<div class="pfill"><i style="width:'+pct+'%"></i></div>'+'<div class="pctl"><button data-o="1" aria-pressed="'+openOnly+'">'+(openOnly?t.showAll:t.openOnly)+'</button>'+'<button data-clear="'+escA(grp)+'">'+t.clearSheet+'</button></div></div></div>'+addBtn(t,'obar-mob')+pager("sh",grp)+(shown.length?shown.map(pc).join(''):emptyHtml(pool.length?'open':'sheet',t))}}
  if(openPanel)h=panelHtml()+h;if(notesPanel)h=notesHtml()+h;$("m").innerHTML=h;
  if(id!==_paneId){_paneId=id;const _mp=$("m");if(_mp)_mp.scrollTop=0}
- if(tab=="P"&&ddOpen){const _q=$("ddq");if(_q){try{_q.focus({preventScroll:true})}catch(_){_q.focus()}ddFilter()}}const _v=$("ver");if(_v)_v.textContent="v3.54 · 2026-12-27 · "+OWNER.email;$("exp").textContent=t.exportRep;bkpLabels();
-$("hmoreLab").textContent=t.eng;$("hmoreName").textContent=engLabel()+(engMeta()?" · "+engMeta():"")+(ENGS.list.length>1?"":"");$("hmore").title=$("hmoreName").textContent;if($("engsec"))$("engsec").innerHTML=engPanelHtml();syncHdrMore();
+ if(tab=="P"&&ddOpen){const _q=$("ddq");if(_q){try{_q.focus({preventScroll:true})}catch(_){_q.focus()}ddFilter()}}const _v=$("ver");if(_v)_v.textContent="v3.55 · 2026-12-27 · "+OWNER.email;$("exp").textContent=t.exportRep;bkpLabels();
+$("hmoreLab").textContent=t.eng;var _hn=$("hmoreName");_hn.textContent="";_hn.appendChild(document.createTextNode(engLabel()));if(engMeta()){var _hm=document.createElement("span");_hm.className="hmeta";_hm.textContent=" · "+engMeta();_hn.appendChild(_hm)}$("hmore").title=$("hmoreName").textContent;if($("engsec"))$("engsec").innerHTML=engPanelHtml();syncHdrMore();
 setHdr();treeRender();
 }
 
@@ -1141,7 +1158,7 @@ document.addEventListener('click',function(e){
 const T4={ar:{bkp:"نسخة احتياطية",rst:"استعادة من نسخة",bkpMade:"تم إنشاء النسخة: {n} مفتاح. احفظ الملف على Drive أو أي مكان آمن.",bkpFail:"تعذر إنشاء النسخة على المتصفح ده.",rstInvalid:"الملف ده مش نسخة احتياطية صالحة. لم يتغير أي شيء.",rstEmpty:"الملف مفيهوش أي بيانات من التطبيق. لم يتغير أي شيء.",rstSummary:"الملف فيه {e} ارتباط و{n} مفتاح، اتصدّر في {d}، وإصدار التطبيق {v}.",rstWarn:"الاستعادة هتستبدل اللي محفوظ على الجهاز ده. أي ارتباط أو ملاحظة أو علامة مش موجود في الملف هتضيع.",rstConfirm:"تأكيد الاستعادة",rstCancel:"إلغاء",rstDone:"تمت الاستعادة. أعد فتح التطبيق لو البيانات مش ظاهرة.",noneEng:"بدون ارتباطات"},
 en:{bkp:"Backup",rst:"Restore",bkpMade:"Backup created: {n} keys. Keep the file in Drive or somewhere safe.",bkpFail:"Could not create the backup in this browser.",rstInvalid:"That file is not a valid backup. Nothing was changed.",rstEmpty:"The file has no app data. Nothing was changed.",rstSummary:"This file has {e} and {n} keys, exported {d}, app version {v}.",rstWarn:"Restoring replaces what is saved on this device. Anything not in the file will be lost.",rstConfirm:"Confirm restore",rstCancel:"Cancel",rstDone:"Restored. Reopen the app if the data does not show.",noneEng:"no engagements"}};
 Object.keys(T4.ar).forEach(k=>{T.ar[k]=T4.ar[k];T.en[k]=T4.en[k]});
-const APPVER="v3.54 · 2026-12-27",BKPFMT="ifrs-isa-backup";
+const APPVER="v3.55 · 2026-12-27",BKPFMT="ifrs-isa-backup";
 let pendingBkp=null;
 function bkpKeys(){const out=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf("ifrs-isa-")===0)out.push(k)}}catch(e){}return out.sort()}
 function buildBackup(){const keys={},list=bkpKeys();list.forEach(function(k){keys[k]=localStorage.getItem(k)});
