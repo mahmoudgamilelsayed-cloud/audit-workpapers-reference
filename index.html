@@ -21,7 +21,7 @@ a{color:var(--pri)}.chip.p{font-size:12px;padding:1px 8px;margin-inline-start:6p
 h1{font-size:22px}h2{font-size:17px;margin:20px 0 4px}h3{font-size:15px;margin:12px 0 2px}ul,ol{padding-inline-start:22px;margin:4px 0}
 
 .sec{position:relative}
-.cp{float:left;background:transparent;border:1px solid var(--line);color:var(--mute);border-radius:6px;font-size:13px;padding:2px 8px;margin-inline-start:8px;cursor:pointer;line-height:1.4}
+.cp{float:inline-start;background:transparent;border:1px solid var(--line);color:var(--mute);border-radius:6px;font-size:13px;padding:2px 8px;margin-inline-start:8px;cursor:pointer;line-height:1.4}
 .cp:hover{border-color:var(--pri);color:var(--pri)}
 @media print{
   @page{margin:14mm}
@@ -91,7 +91,7 @@ details.srcbox .box{margin-top:6px}
 .ddpanel{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px var(--sh);padding:8px}
 .ddq{width:100%;font:inherit;font-size:14px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
 .ddlist{margin-top:8px;max-height:min(52vh,320px);overflow-y:auto;overscroll-behavior:contain}
-.ddrow{display:block;width:100%;text-align:right;font:inherit;font-size:14px;padding:9px 10px;margin:0;border:0;border-radius:8px;background:none;color:var(--ink);cursor:pointer}
+.ddrow{display:block;width:100%;text-align:start;font:inherit;font-size:14px;padding:9px 10px;margin:0;border:0;border-radius:8px;background:none;color:var(--ink);cursor:pointer}
 .ddrow.hl{background:var(--line)}
 .ddrow.on{background:var(--pri);color:var(--on)}
 .ddrow.on .shcode{color:var(--on);opacity:.85}
@@ -510,11 +510,11 @@ const OWNER={ar:"محمود جميل السيد حسن",en:"Mahmoud Gamil Elsaye
 /* ===== v3.25: engagement registry + per-engagement payload ===== */
 const ENGSTORE="ifrs-isa-engagements-v1",PAYSTORE="ifrs-isa-pay-v1";
 function jg(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
-function js(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function js(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){storFail()}}
 function blankPay(){return {done:[],notes:{},steps:{},gennote:"",prog:[],recent:[],custom:[],sheet:"all"}}
 let ENGS=jg(ENGSTORE,null),PAYS=jg(PAYSTORE,null);
 (function migrateEng(){
- if(ENGS&&Array.isArray(ENGS.list)&&ENGS.list.length){if(!PAYS||typeof PAYS!="object"||Array.isArray(PAYS)){PAYS={};js(PAYSTORE,PAYS)}return}
+ if(ENGS&&Array.isArray(ENGS.list)){if(!PAYS||typeof PAYS!="object"||Array.isArray(PAYS)){PAYS={};js(PAYSTORE,PAYS)}return}
  const p=blankPay();
  const d1=jg("ifrs-isa-done-v1",[]);p.done=Array.isArray(d1)?d1:[];
  const n1=jg("ifrs-isa-notes-v1",{});p.notes=(n1&&typeof n1=="object"&&!Array.isArray(n1))?n1:{};
@@ -565,8 +565,8 @@ const pc=p=>{const d=doneSet.has(p.id),nt=String(noteText(p.id)).trim(),ed=editi
  return '<div class="prow'+(d?' done':'')+'">'
   +'<label class="tickwrap" title="'+tt.tick+'"><input type="checkbox" class="tick" data-p="'+p.id+'"'+(d?' checked':'')+' aria-label="'+tt.tick+'"></label>'
   +'<div class="card pcard">'
-  +'<a class="pclink" href="#'+encodeURIComponent(p.id)+'"><b><span class="pstar">'+(d?'\u2713':'')+'</span>'+L(p.name)+'</b></a>'
-  +'<div class="pfoot"><a class="pmeta" href="#'+encodeURIComponent(p.id)+'"><span class="pcode">'+pcode(p)+'</span> \u00b7 '+p.assertions.map(a=>a.a).join(' ')+'</a>'
+  +'<a class="pclink" href="#'+encodeURIComponent(p.id)+'"><b><span class="pstar">'+(d?'\u2713':'')+'</span>'+esc(L(p.name))+'</b></a>'
+  +'<div class="pfoot"><a class="pmeta" href="#'+encodeURIComponent(p.id)+'"><span class="pcode">'+esc(pcode(p))+'</span> \u00b7 '+p.assertions.map(a=>esc(a.a)).join(' ')+'</a>'
   +'<button type="button" class="notebtn'+(nt?' has':'')+'" data-note="'+escA(p.id)+'" aria-expanded="'+(ed?'true':'false')+'" title="'+escA(tt.myNote)+'" aria-label="'+escA(tt.myNote)+'"><span class="nb-ico">\u270E</span>'+(nt?'<span class="nb-txt">'+prev+'</span>':'')+'</button>'
   +'</div>'
   +(ed?'<textarea class="pnote cnote" data-p="'+escA(p.id)+'" rows="2" placeholder="'+escA(tt.notePh)+'">'+esc(noteText(p.id))+'</textarea>':'')
@@ -579,21 +579,24 @@ function stdLinks(s){const t=T[lang],ps=LINK(s.id),as=s.assertions||[];
  const pr=!AUD(s);const rows=as.map(a=>{const n=pr?ps.filter(p=>(p.assertions||[]).some(y=>y.a===a.a)).length:0;
   return `<div style="margin:8px 0;padding:9px 13px;border:1px solid var(--line);border-radius:10px"><a href="#as:${a.a}"><b>${A[a.a][lang=="ar"?0:1]} (${a.a})</b></a>${pr?` <span class="chip p">${n} ${t.pc}</span>`:""}<div class="mute">${L(a.why)}</div>${pr&&!n?`<div class="box bad" style="margin:8px 0 0">${t.gap}</div>`:""}</div>`}).join("");
  return rows+`<h3>${t.linked} (${ps.length})</h3>`+ps.map(pc).join("")}
+let _paneId=null;
 function render(){
  trackOpen();
- const t=T[lang],id=decodeURIComponent(location.hash.slice(1)),q=$("q").value.trim();
+ const t=T[lang],id=hashId(),q=$("q").value.trim();
  document.documentElement.lang=lang;document.documentElement.dir=lang=="ar"?"rtl":"ltr";$("q").placeholder=t.ph;
  $("tabs").innerHTML=["P","A","S"].map(k=>`<button data-t="${k}" aria-pressed="${tab==k&&!id&&!q}">${t[k]}</button>`).join("")+`<button id="openbtn" aria-pressed="${openPanel}">${t.openBtn} (${openCount()})</button>`+`<button id="notesbtn" aria-pressed="${notesPanel}">${t.notesBtn} (${noteCount()})</button>`;
  $("tbtns").innerHTML=`<button id="lang" class="ibtn" aria-label="${escA(t.other)}" title="${escA(t.other)}">${lang=="ar"?"EN":"ع"}</button>`+thmBtn();
  const s=byId(id),p=D.P.find(x=>x.id==id),as=A[id.replace("as:","")];let h;
- if(q){const w=norm(q).split(/\s+/);const r=idx.filter(([o,x])=>w.every(y=>x.includes(y))).map(x=>x[0]);h=r.slice(0,60).map(o=>o.sections?sc(o):pc(o)).join("")||emptyHtml("search",t)}
+ if(q){const w=norm(q).split(/\s+/);const r=idx.filter(([o,x])=>w.every(y=>x.includes(y))).map(x=>x[0]);h=r.map(o=>o.sections?sc(o):pc(o)).join("")||emptyHtml("search",t)}
  else if(s){h=`<h1>${s.id}: ${L(s.title)}</h1>${bd(s)}<p class="mute">${t.stat}: ${L(s.status)}<br>${t.eff}: ${L(s.effective)}</p><a href="${s.url}" target="_blank" rel="noopener">${t.src}</a>`+s.sections.map(x=>sec(L(x.h)+(x.para?`<span class="chip p">§ ${x.para}</span>`:""),ul(L(x.items)))).join("")+sec(t.cov,stdLinks(s))+progBtn(s.id)+pager("s",s.id)}
- else if(p){const dd=doneSet.has(p.id),stt=stateOf(p.id),sts=L(p.steps)||[];h='<div class="prow'+(dd?' done':'')+'"><label class="tickwrap"><input type="checkbox" class="tick" data-p="'+p.id+'"'+(dd?' checked':'')+' aria-label="'+t.tick+'"></label>'+'<span class="mute">'+t.tick+'</span></div>'+`<h1>${L(p.name)}</h1><p class="mute">${pcode(p)} · ${L(p.area)} · ${stt=="done"?t.stDone:stt=="prog"?t.stProg:t.stNew}</p>`+(p.note?`<div class="box warn"><b>${t.note}:</b> ${L(p.note)}</div>`:"")+sec(t.goal,`<div>${L(p.text)}</div>`)+sec(t.steps,`<ol class="steps">${sts.map((x,i)=>`<li${stepDone(p.id,i)?' class="on"':''}><label class="steprow"><input type="checkbox" class="steptick" data-p="${escA(p.id)}" data-i="${i}"${stepDone(p.id,i)?' checked':''}><span>${x}</span></label></li>`).join("")}</ol>`)+sec(t.evidence,`<div>${L(p.evidence)}</div>`)+sec(t.asr,p.assertions.map(a=>`<h3>${A[a.a][lang=="ar"?0:1]} (${a.a})</h3><div>${L(a.why)}</div>`).join(""))+(p.sheetLetters?`<p class="mute">${t.letters}: ${p.sheetLetters}</p>`:"")+sec(t.refs,refChips(p))+progBtn(p.id)+pager("p",p.id)+delBtn(p)+(function(){const nv=noteText(p.id);return `<div class="notebox${nv.trim()?" filled":""}"><div class="notehead"><b>${t.myNote}</b><span class="notehint">${t.noteHint}</span></div><textarea class="pnote" data-p="${escA(p.id)}" rows="3" placeholder="${escA(t.notePh)}">${esc(nv)}</textarea></div>`})()}
+ else if(p){const dd=doneSet.has(p.id),stt=stateOf(p.id),sts=L(p.steps)||[];h='<div class="prow'+(dd?' done':'')+'"><label class="tickwrap"><input type="checkbox" class="tick" data-p="'+p.id+'"'+(dd?' checked':'')+' aria-label="'+t.tick+'"></label>'+'<span class="mute">'+t.tick+'</span></div>'+`<h1>${esc(L(p.name))}</h1><p class="mute">${esc(pcode(p))} · ${esc(L(p.area))} · ${stt=="done"?t.stDone:stt=="prog"?t.stProg:t.stNew}</p>`+(p.note?`<div class="box warn"><b>${t.note}:</b> ${esc(L(p.note))}</div>`:"")+sec(t.goal,`<div>${esc(L(p.text))}</div>`)+sec(t.steps,`<ol class="steps">${sts.map((x,i)=>`<li${stepDone(p.id,i)?' class="on"':''}><label class="steprow"><input type="checkbox" class="steptick" data-p="${escA(p.id)}" data-i="${i}"${stepDone(p.id,i)?' checked':''}><span>${esc(x)}</span></label></li>`).join("")}</ol>`)+sec(t.evidence,`<div>${esc(L(p.evidence))}</div>`)+sec(t.asr,p.assertions.map(a=>`<h3>${esc(A[a.a][lang=="ar"?0:1])} (${esc(a.a)})</h3><div>${esc(L(a.why))}</div>`).join(""))+(p.sheetLetters?`<p class="mute">${t.letters}: ${esc(p.sheetLetters)}</p>`:"")+sec(t.refs,refChips(p))+progBtn(p.id)+pager("p",p.id)+delBtn(p)+(function(){const nv=noteText(p.id);return `<div class="notebox${nv.trim()?" filled":""}"><div class="notehead"><b>${t.myNote}</b><span class="notehint">${t.noteHint}</span></div><textarea class="pnote" data-p="${escA(p.id)}" rows="3" placeholder="${escA(t.notePh)}">${esc(nv)}</textarea></div>`})()}
  else if(as&&USED(id.replace("as:",""))){const k=id.replace("as:","");const stds=D.S.filter(x=>(x.assertions||[]).some(a=>a.a==k));h=`<h1>${as[lang=="ar"?0:1]} (${k})</h1><p>${as[lang=="ar"?2:3]}</p>`+(stds.length?sec(t.asStd,stds.map(x=>lk(x.id,`<b>${x.id}</b><div class="mute">${L(x.title)}</div>`)).join("")):"")+sec(t.asProcs,D.P.filter(x=>x.assertions.some(a=>a.a==k)).map(pc).join("")||`<p class="mute">—</p>`)}
  else if(tab=="A")h=Object.keys(A).filter(USED).map(k=>lk("as:"+k,`<b>${A[k][lang=="ar"?0:1]} (${k})</b><div class="mute">${A[k][lang=="ar"?2:3]}</div>`)).join("");
  else if(tab=="S"){const g=[...new Set(D.S.map(x=>x.group))];const sg=g.includes(grp)?grp:"all";h=`<div>${["all",...g].map(x=>`<button data-g="${x}" aria-pressed="${sg==x}">${x=="all"?t.all:x}</button>`).join("")}</div>`+D.S.filter(x=>sg=="all"||x.group==sg).map(sc).join("")}
  else{const pool=grp=='all'?D.P:D.P.filter(x=>x.sheet==grp);const dn=pool.filter(x=>doneSet.has(x.id)).length,tot=pool.length,pct=tot?Math.round(dn*100/tot):0;const shown=openOnly?pool.filter(x=>isOpen(x.id)):pool;if(grp=='all'){h='<div class="ptools">'+ddHtml(t)+'</div>'}else{h='<div class="ptools">'+ddHtml(t)+addBtn(t,'obar-desk')+'<div class="pbar"><div class="ptxt"><b>'+dn+' '+t.doneOf+' '+tot+' ('+pct+'%)</b></div>'+'<div class="pfill"><i style="width:'+pct+'%"></i></div>'+'<div class="pctl"><button data-o="1" aria-pressed="'+openOnly+'">'+(openOnly?t.showAll:t.openOnly)+'</button>'+'<button data-clear="'+grp+'">'+t.clearSheet+'</button></div></div></div>'+addBtn(t,'obar-mob')+pager("sh",grp)+(shown.length?shown.map(pc).join(''):emptyHtml(pool.length?'open':'sheet',t))}}
- if(openPanel)h=panelHtml()+h;if(notesPanel)h=notesHtml()+h;$("m").innerHTML=h;if(tab=="P"&&ddOpen){const _q=$("ddq");if(_q){try{_q.focus({preventScroll:true})}catch(_){_q.focus()}ddFilter()}}const _v=$("ver");if(_v)_v.textContent="v3.39 · 2026-12-27 · "+OWNER.email;$("exp").textContent=t.exportRep;bkpLabels();
+ if(openPanel)h=panelHtml()+h;if(notesPanel)h=notesHtml()+h;$("m").innerHTML=h;
+ if(id!==_paneId){_paneId=id;const _mp=$("m");if(_mp)_mp.scrollTop=0}
+ if(tab=="P"&&ddOpen){const _q=$("ddq");if(_q){try{_q.focus({preventScroll:true})}catch(_){_q.focus()}ddFilter()}}const _v=$("ver");if(_v)_v.textContent="v3.40 · 2026-12-27 · "+OWNER.email;$("exp").textContent=t.exportRep;bkpLabels();
 $("hmoreLab").textContent=t.eng;$("hmoreName").textContent=engLabel()+(engMeta()?" · "+engMeta():"")+(ENGS.list.length>1?"":"");if($("engsec"))$("engsec").innerHTML=engPanelHtml();syncHdrMore();
 setHdr();treeRender();
 }
@@ -624,6 +627,13 @@ function ddFilter(){const list=document.getElementById("ddlist");if(!list)return
 function ddPick(code){grp=code;pay().sheet=code;savePay();ddOpen=false;ddQ="";ddIdx=0;render()}
 function sheetStats(){const m=new Map();D.P.forEach(p=>{const k=p.sheet||"—";const o=m.get(k)||{t:0,d:0};o.t++;if(doneSet.has(p.id))o.d++;m.set(k,o)});return m}
 function esc(x){return String(x).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
+function hashId(){try{return decodeURIComponent((location.hash||"").slice(1))}catch(_){return ""}}
+let _storWarned=false;
+function storFail(){if(_storWarned)return;_storWarned=true;
+ try{var d=document.getElementById("storfail");
+  if(!d){d=document.createElement("div");d.id="storfail";d.setAttribute("role","alert");document.body.appendChild(d)}
+  d.className="box bad";d.style.cssText="position:fixed;inset-inline:12px;bottom:12px;z-index:90;margin:0;padding:10px 14px;box-shadow:0 10px 28px rgba(0,0,0,.25)";
+  d.textContent=(T[lang]&&T[lang].storFail)||"Saving to this browser failed."}catch(_){}}
 function nowStamp(){const d=new Date(),loc=lang=="ar"?"ar-EG":"en-GB";
  return d.toLocaleDateString(loc)+" "+d.toLocaleTimeString(loc,{hour:"2-digit",minute:"2-digit"})}
 function sheetArea(){const m={};D.P.forEach(function(p){const a=p.area&&(p.area[lang]||p.area.ar);if(!a)return;
@@ -705,7 +715,7 @@ function buildReport(){
  const pct=tot.t?Math.round(tot.d*100/tot.t):0;
  const _ae=activeEng(),eng=engLabel(_ae),prep=engAuditor(_ae)||(prepName||"").trim()||"—";
  const engYear=String((_ae&&_ae.yearEnd)||"").trim();
- const stamp=nowStamp(),ver="v3.34 · 2026-12-26",byName="",byLbl=(lang=="ar"?"إعداد التطبيق":"App prepared by");
+ const stamp=nowStamp(),ver=APPVER,byName="",byLbl=(lang=="ar"?"إعداد التطبيق":"App prepared by");
  const blocks=[];
  blocks.push({html:'<div class="cover"><div class="ct">'+esc(t.repSub)+'</div>'+
   '<table class="kv"><tr><th>'+esc(t.repEng)+'</th><td><b>'+esc(eng)+'</b></td></tr>'+
@@ -748,9 +758,11 @@ function doExport(){
  },80);
 }
 document.addEventListener('change',e=>{const st=e.target.closest('.steptick');if(st){setStep(st.dataset.p,+st.dataset.i,st.checked);render();return}const c=e.target.closest('.tick');if(!c)return;setDone(c.dataset.p,c.checked);render()});
-document.addEventListener('input',e=>{if(e.target.id=="gennote"){GEN=e.target.value;saveGen();syncCounts();return}const n=e.target.closest('.pnote');if(!n||!n.dataset.p)return;setNote(n.dataset.p,n.value);const _bx=n.closest('.notebox');if(_bx)_bx.classList.toggle('filled',!!n.value.trim());syncCounts()});
+document.addEventListener("blur",function(e){if(e.target&&e.target.classList&&e.target.classList.contains("pnote"))flushNotes();if(e.target&&e.target.id=="gennote")flushGen()},true);
+window.addEventListener("beforeunload",function(){flushNotes();flushGen()});
+document.addEventListener('input',e=>{if(e.target.id=="gennote"){GEN=e.target.value;saveGenSoon();syncCounts();return}const n=e.target.closest('.pnote');if(!n||!n.dataset.p)return;setNote(n.dataset.p,n.value);const _bx=n.closest('.notebox');if(_bx)_bx.classList.toggle('filled',!!n.value.trim());syncCounts()});
 document.addEventListener('click',e=>{const o=e.target.closest('[data-o]');if(o){openOnly=!openOnly;render();return}
- const cl=e.target.closest('[data-clear]');if(cl){const sh=cl.dataset.clear;D.P.filter(x=>x.sheet==sh).forEach(x=>doneSet.delete(x.id));saveDone();render();return}});
+ const cl=e.target.closest('[data-clear]');if(cl){if(cl.dataset.armed!="1"){cl.dataset.armed="1";cl.textContent=T[lang].delConfirm;setTimeout(function(){if(cl.isConnected&&cl.dataset.armed=="1"){cl.dataset.armed="";cl.textContent=T[lang].clearSheet}},4000);return}const sh=cl.dataset.clear;D.P.filter(x=>x.sheet==sh).forEach(x=>doneSet.delete(x.id));saveDone();render();return}});
 
 
 $("exp").onclick=doExport;
@@ -775,7 +787,7 @@ Object.keys(T2.ar).forEach(k=>{T.ar[k]=T2.ar[k];T.en[k]=T2.en[k]});
 const RKEY="ifrs-isa-recent-v1",PKEY="ifrs-isa-prog-v1",CKEY="ifrs-isa-custom-v1",SKEY="ifrs-isa-sheet-v1";
 let openPanel=false,notesPanel=false,formOpen=false,editingNote=null;
 function jget(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
-function jset(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function jset(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){storFail()}}
 let RECENT=Array.isArray(pay().recent)?pay().recent:[];
 let PROG=new Set(pay().prog||[]);
 let CUSTOM=Array.isArray(pay().custom)?pay().custom:[];
@@ -788,12 +800,18 @@ const NKEY="ifrs-isa-notes-v1",SKKEY="ifrs-isa-steps-v1";
 let NOTES=(pay().notes&&typeof pay().notes=="object"&&!Array.isArray(pay().notes))?pay().notes:{};
 let STEPS=(pay().steps&&typeof pay().steps=="object"&&!Array.isArray(pay().steps))?pay().steps:{};
 function saveNotes(){pay().notes=NOTES;savePay()}
+let _noteT=null;
+function saveNotesSoon(){if(_noteT)clearTimeout(_noteT);_noteT=setTimeout(function(){_noteT=null;saveNotes()},500)}
+function flushNotes(){if(_noteT){clearTimeout(_noteT);_noteT=null;saveNotes()}}
 function saveSteps(){pay().steps=STEPS;savePay()}
 function stepDone(id,i){const a=STEPS[id];return Array.isArray(a)&&a.indexOf(i)>=0}
 function setStep(id,i,on){let a=Array.isArray(STEPS[id])?STEPS[id].slice():[];a=a.filter(function(x){return x!==i});if(on)a.push(i);a.sort(function(x,y){return x-y});if(a.length)STEPS[id]=a;else delete STEPS[id];saveSteps()}
 const GKEY="ifrs-isa-gennote-v1";
 let GEN=typeof pay().gennote=="string"?pay().gennote:"";
 function saveGen(){pay().gennote=GEN;savePay()}
+let _genT=null;
+function saveGenSoon(){if(_genT)clearTimeout(_genT);_genT=setTimeout(function(){_genT=null;saveGen()},500)}
+function flushGen(){if(_genT){clearTimeout(_genT);_genT=null;saveGen()}}
 if(pay().sheet)grp=pay().sheet;
 function engEn(){const e=activeEng();return (e&&e.nameEn)||""}
 function engPanelHtml(){
@@ -877,7 +895,7 @@ document.addEventListener('click',function(e){
 const T4={ar:{bkp:"نسخة احتياطية",rst:"استعادة من نسخة",bkpMade:"تم إنشاء النسخة: {n} مفتاح. احفظ الملف على Drive أو أي مكان آمن.",bkpFail:"تعذر إنشاء النسخة على المتصفح ده.",rstInvalid:"الملف ده مش نسخة احتياطية صالحة. لم يتغير أي شيء.",rstEmpty:"الملف مفيهوش أي بيانات من التطبيق. لم يتغير أي شيء.",rstSummary:"الملف فيه {e} ارتباط و{n} مفتاح، اتصدّر في {d}، وإصدار التطبيق {v}.",rstWarn:"الاستعادة هتستبدل اللي محفوظ على الجهاز ده. أي ارتباط أو ملاحظة أو علامة مش موجود في الملف هتضيع.",rstConfirm:"تأكيد الاستعادة",rstCancel:"إلغاء",rstDone:"تمت الاستعادة. أعد فتح التطبيق لو البيانات مش ظاهرة.",noneEng:"بدون ارتباطات"},
 en:{bkp:"Backup",rst:"Restore",bkpMade:"Backup created: {n} keys. Keep the file in Drive or somewhere safe.",bkpFail:"Could not create the backup in this browser.",rstInvalid:"That file is not a valid backup. Nothing was changed.",rstEmpty:"The file has no app data. Nothing was changed.",rstSummary:"This file has {e} and {n} keys, exported {d}, app version {v}.",rstWarn:"Restoring replaces what is saved on this device. Anything not in the file will be lost.",rstConfirm:"Confirm restore",rstCancel:"Cancel",rstDone:"Restored. Reopen the app if the data does not show.",noneEng:"no engagements"}};
 Object.keys(T4.ar).forEach(k=>{T.ar[k]=T4.ar[k];T.en[k]=T4.en[k]});
-const APPVER="v3.39 · 2026-12-27",BKPFMT="ifrs-isa-backup";
+const APPVER="v3.40 · 2026-12-27",BKPFMT="ifrs-isa-backup";
 let pendingBkp=null;
 function bkpKeys(){const out=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf("ifrs-isa-")===0)out.push(k)}}catch(e){}return out.sort()}
 function buildBackup(){const keys={},list=bkpKeys();list.forEach(function(k){keys[k]=localStorage.getItem(k)});
@@ -918,7 +936,9 @@ function handleBackupFile(file){const t=T[lang];pendingBkp=null;bkpConfirm("");
  fr.onerror=function(){bkpSay(t.rstInvalid,"bad")};
  try{fr.readAsText(file)}catch(e){bkpSay(t.rstInvalid,"bad")}}
 function applyBackup(){const t=T[lang],r=pendingBkp;if(!r)return;
- try{Object.keys(r.keys).forEach(function(k){localStorage.setItem(k,r.keys[k])})}catch(e){bkpSay(t.rstInvalid,"bad");return}
+ try{Object.keys(localStorage).filter(function(k){return k.indexOf("ifrs-isa-")===0}).forEach(function(k){localStorage.removeItem(k)});
+  Object.keys(r.keys).forEach(function(k){localStorage.setItem(k,r.keys[k])})}catch(e){bkpSay(t.rstInvalid,"bad");return}
+ _noteT=null;_genT=null;
  pendingBkp=null;bkpConfirm("");bkpSay(t.rstDone,"ok");
  try{location.reload()}catch(e){}}
 function bkpLabels(){const t=T[lang],b=$("bkp"),r=$("rst");if(b)b.textContent=t.bkp;if(r)r.textContent=t.rst}
@@ -933,10 +953,13 @@ document.addEventListener("click",function(e){
 const T5={ar:{treeAll:"فتح الكل",treeNone:"غلق الكل",treeTitle:"الشيتات والإجراءات",treeFoot:"الإجراءات",treeOpen:"المفتوح",treeNotes:"ملاحظات"},
 en:{treeAll:"Expand all",treeNone:"Collapse all",treeTitle:"Sheets and procedures",treeFoot:"procedures",treeOpen:"Open",treeNotes:"Notes"}};
 Object.keys(T5.ar).forEach(k=>{T.ar[k]=T5.ar[k];T.en[k]=T5.en[k]});
+T.ar.cont="تابع";T.en.cont="continued";
+T.ar.storFail="مش قادر أحفظ على المتصفح ده. التغييرات الأخيرة ممكن تضيع لو قفلت الصفحة.";
+T.en.storFail="Saving to this browser failed. Recent changes may be lost if you close the page.";
 const TREE={open:new Set()};
-function sheetArea(sh){const p=D.P.filter(function(x){return x.sheet==sh})[0];return p?(L(p.area)||""):""}
+function sheetAreaOf(sh){const p=D.P.filter(function(x){return x.sheet==sh})[0];return p?(L(p.area)||""):""}
 function treeHtml(){
- const t=T[lang],curId=decodeURIComponent((location.hash||"").slice(1));
+ const t=T[lang],curId=hashId();
  const cur=D.P.filter(function(x){return x.id==curId})[0];
  if(cur&&cur.sheet)TREE.open.add(cur.sheet);
  let h='<div class="treehd"><div class="treehdrow"><b>'+esc(engLabel())+'</b><button type="button" class="treenew" data-engnew="1" aria-label="'+escA(t.engNewTitle)+'" title="'+escA(t.engNewTitle)+'"><span class="tnplus" aria-hidden="true">+</span>'+esc(t.engNewTitle)+'</button></div><span class="treesub">'+esc([engMeta(),engAuditor()].filter(Boolean).join(" · "))+'</span></div>';
@@ -947,7 +970,7 @@ function treeHtml(){
   const dn=list.filter(function(p){return doneSet.has(p.id)}).length;
   const isOpen=TREE.open.has(sh);
   h+='<button type="button" class="tnode'+((sh==grp&&tab=="P"&&!curId)?" sel":"")+'" data-tsheet="'+escA(sh)+'" aria-expanded="'+isOpen+'">'+
-     '<span class="tcar" data-tcar="1">'+(isOpen?'▾':'▸')+'</span><span class="tidx">'+esc(sh)+'</span><span class="tname" title="'+escA(sheetArea(sh))+'">'+esc(sheetArea(sh))+'</span><span class="tcnt">'+dn+'/'+list.length+'</span></button>';
+     '<span class="tcar" data-tcar="1">'+(isOpen?'▾':'▸')+'</span><span class="tidx">'+esc(sh)+'</span><span class="tname" title="'+escA(sheetAreaOf(sh))+'">'+esc(sheetAreaOf(sh))+'</span><span class="tcnt">'+dn+'/'+list.length+'</span></button>';
   if(isOpen){
    h+='<div class="tleaves">';
    list.forEach(function(p){
@@ -971,7 +994,7 @@ document.addEventListener("click",function(e){
 });
 function noteText(id){const n=NOTES[id];if(!n)return "";return typeof n=="string"?n:(n.x||"")}
 function noteTs(id){const n=NOTES[id];if(!n)return 0;return typeof n=="string"?0:(n.ts||0)}
-function setNote(id,val){const ex=NOTES[id];const ts=ex?(typeof ex=="string"?0:(ex.ts||0)):0;if(!String(val).trim()){delete NOTES[id]}else{NOTES[id]={x:val,ts:ts||Date.now()}}saveNotes()}
+function setNote(id,val){const ex=NOTES[id];const ts=ex?(typeof ex=="string"?0:(ex.ts||0)):0;if(!String(val).trim()){delete NOTES[id]}else{NOTES[id]={x:val,ts:ts||Date.now()}}saveNotesSoon()}
 function noteIds(){return Object.keys(NOTES).filter(function(id){return String(noteText(id)).trim()}).sort(function(a,b){return noteTs(b)-noteTs(a)})}
 function noteCount(){return noteIds().length+(String(GEN).trim()?1:0)}
 function noteLabel(id){const s0=byId(id);if(s0)return s0.id+": "+L(s0.title);const p=D.P.find(function(x){return x.id==id});return p?(pcode(p)+" · "+L(p.name)):id}
@@ -990,7 +1013,7 @@ function isOpen(id){return !doneSet.has(id)&&hasWork(id)}
 function stateOf(id){return doneSet.has(id)?"done":hasWork(id)?"prog":"new"}
 function openIds(){const out=[];PROG.forEach(function(id){if(!doneSet.has(id)&&out.indexOf(id)<0)out.push(id)});[...D.S,...D.P].forEach(function(x){if(out.indexOf(x.id)<0&&isOpen(x.id))out.push(x.id)});return out}
 function trackOpen(){
-  const id=decodeURIComponent(location.hash.slice(1));
+  const id=hashId();
   if(!id||id.indexOf("as:")===0)return;
   if(!byId(id)&&!D.P.some(x=>x.id==id))return;
   if(RECENT.length&&RECENT[0].id==id)return;
@@ -1057,10 +1080,11 @@ function saveForm(){
   const ar=v("fn_ar"),en=v("fn_en")||ar;
   if(!ar){const e=document.getElementById('ferr');if(e){e.textContent=t.needName;e.style.display='block';e.scrollIntoView({block:'center'})}return}
   let n=0;CUSTOM.forEach(p=>{const m=/^U-(\d+)$/.exec(p.id);if(m)n=Math.max(n,parseInt(m[1],10))});
+  const seq=Math.max(n,parseInt(pay().useq||0,10)||0)+1;pay().useq=seq;
   const asr=[...document.querySelectorAll('#addform input[name=asr]:checked')].map(x=>x.value);
   const stds=[...document.querySelectorAll('#addform input[name=std]:checked')].map(x=>x.value);
   const steps=v("fst")?v("fst").split(/\n+/).map(s=>s.trim()).filter(Boolean):[];
-  const p={id:"U-"+(n+1),sheet:v("fsh")||"U",custom:true,createdAt:Date.now(),
+  const p={id:"U-"+seq,sheet:v("fsh")||"U",custom:true,createdAt:Date.now(),
     area:{ar:t.sheetCustom,en:"Custom procedures"},
     name:{ar:ar,en:en},text:{ar:v("ftx"),en:v("ftx")},
     steps:{ar:steps,en:steps},evidence:{ar:v("fev"),en:v("fev")},
@@ -1078,7 +1102,7 @@ document.addEventListener("click",function(e){
   const sv=e.target.closest("[data-save]");if(sv){saveForm();return}
   const cn=e.target.closest("[data-cancel]");if(cn){formHost().innerHTML="";return}
   const nb=e.target.closest("[data-nav]");
-  if(nb){const kind=nb.dataset.kind,cur=nb.dataset.kind=="sh"?grp:decodeURIComponent(location.hash.slice(1));
+  if(nb){const kind=nb.dataset.kind,cur=nb.dataset.kind=="sh"?grp:hashId();
     const o=navList(kind,cur);if(o.i<0)return;
     let j=o.i;if(nb.dataset.nav=="first")j=0;else if(nb.dataset.nav=="last")j=o.list.length-1;else if(nb.dataset.nav=="prev")j=Math.max(0,o.i-1);else j=Math.min(o.list.length-1,o.i+1);
     if(kind=="sh"){grp=o.list[j];render();scrollTo(0,0)}else{location.hash=encodeURIComponent(o.list[j])}
@@ -1094,7 +1118,9 @@ document.addEventListener("click",function(e){
     if(dl.dataset.armed!="1"){dl.dataset.armed="1";dl.textContent=T[lang].delConfirm;setTimeout(function(){if(dl.dataset.armed=="1"){dl.dataset.armed="";dl.textContent=T[lang].del}},4000);return}
     CUSTOM=CUSTOM.filter(p=>p.id!=id);D.P=D.P.filter(p=>p.id!=id);doneSet.delete(id);saveDone();
     RECENT=RECENT.filter(r=>r.id!=id);PROG.delete(id);saveProg();
-    jset(CKEY,CUSTOM);buildIdx();history.pushState(null,""," ");render();scrollTo(0,0);return}
+    if(NOTES[id]!==undefined){delete NOTES[id];saveNotes()}
+    if(STEPS[id]!==undefined){delete STEPS[id];saveSteps()}
+    saveCustom();buildIdx();history.pushState(null,""," ");render();scrollTo(0,0);return}
 });
 document.addEventListener("input",function(e){if(e.target.id!="ffq")return;
   const q=norm(e.target.value.trim());
@@ -1104,7 +1130,7 @@ document.addEventListener("keydown",function(e){
   if(tg&&(tg.tagName=="INPUT"||tg.tagName=="TEXTAREA"||tg.tagName=="SELECT"||tg.isContentEditable))return;
   if($("q").value)return;
   if(e.key!="ArrowLeft"&&e.key!="ArrowRight")return;
-  const id=decodeURIComponent(location.hash.slice(1));
+  const id=hashId();
   let kind=null,cur=null;
   if(byId(id)){kind="s";cur=id}
   else if(D.P.some(x=>x.id==id)){kind="p";cur=id}
