@@ -859,7 +859,7 @@ function render(){
  else{const pool=grp=='all'?D.P:D.P.filter(x=>x.sheet==grp);const dn=pool.filter(x=>doneSet.has(x.id)).length,tot=pool.length,pct=tot?Math.round(dn*100/tot):0;const shown=openOnly?pool.filter(x=>isOpen(x.id)):pool;if(grp=='all'){h='<div class="ptools">'+ddHtml(t)+'</div>'}else{h='<div class="ptools">'+ddHtml(t)+addBtn(t,'obar-desk')+'<div class="pbar"><div class="ptxt"><b>'+dn+' '+t.doneOf+' '+tot+' ('+pct+'%)</b></div>'+'<div class="pfill"><i style="width:'+pct+'%"></i></div>'+'<div class="pctl"><button data-o="1" aria-pressed="'+openOnly+'">'+(openOnly?t.showAll:t.openOnly)+'</button>'+'<button data-clear="'+escA(grp)+'">'+t.clearSheet+'</button></div></div></div>'+addBtn(t,'obar-mob')+pager("sh",grp)+(shown.length?shown.map(pc).join(''):emptyHtml(pool.length?'open':'sheet',t))}}
  if(openPanel)h=panelHtml()+h;if(notesPanel)h=notesHtml()+h;$("m").innerHTML=h;
  if(id!==_paneId){_paneId=id;const _mp=$("m");if(_mp)_mp.scrollTop=0}
- if(tab=="P"&&ddOpen){const _q=$("ddq");if(_q){try{_q.focus({preventScroll:true})}catch(_){_q.focus()}ddFilter()}}const _v=$("ver");if(_v)_v.textContent="v3.55 · 2026-12-27 · "+OWNER.email;$("exp").textContent=t.exportRep;bkpLabels();
+ if(tab=="P"&&ddOpen){const _q=$("ddq");if(_q){try{_q.focus({preventScroll:true})}catch(_){_q.focus()}ddFilter()}}const _v=$("ver");if(_v)_v.textContent="v3.56 · 2026-12-28 · "+OWNER.email;$("exp").textContent=t.exportRep;bkpLabels();
 $("hmoreLab").textContent=t.eng;var _hn=$("hmoreName");_hn.textContent="";_hn.appendChild(document.createTextNode(engLabel()));if(engMeta()){var _hm=document.createElement("span");_hm.className="hmeta";_hm.textContent=" · "+engMeta();_hn.appendChild(_hm)}$("hmore").title=$("hmoreName").textContent;if($("engsec"))$("engsec").innerHTML=engPanelHtml();syncHdrMore();
 setHdr();treeRender();
 }
@@ -912,12 +912,7 @@ function sumTable(m,tot,pct,t,showAll,SA){const keys=[...m.keys()].sort();
  if(showAll!==false){h+='<tr class="rsum"><td>'+esc(t.all)+'</td><td class="num">'+tot.t+'</td><td class="num">'+tot.d+'</td><td class="num">'+(tot.t-tot.d)+'</td><td class="num">'+pct+'%</td></tr>'}
  h+='</tbody></table>';
  return h}
-function sumChunks(m,tot,pct,t,per){const keys=[...m.keys()].sort();const out=[];
- for(let i=0;i<keys.length;i+=per){const part=new Map();keys.slice(i,i+per).forEach(k=>part.set(k,m.get(k)));out.push(part)}
- if(!out.length)out.push(new Map());
- return out.map((part,idx)=>{let h=sumTable(part,tot,pct,t);
-  if(idx<out.length-1){h=h.replace(/<tr class="rsum">[\s\S]*?<\/tr>/,'').replace(/<\/tbody>/,'</tbody>')}
-  return h})}
+
 function pcode(p){var m=/^(F\d+)-(.+)$/.exec(p&&p.id?p.id:"");return (m&&p.sheet&&/^F\d+$/.test(p.sheet)&&p.sheet!==m[1])?p.sheet+"-"+m[2]:(p?p.id:"")}
 function detailTable(sheet,rows,p,t){
  let h='<table class="rt det"><thead><tr><th class="c-id">'+esc(t.thId)+'</th><th>'+esc(t.thProc)+'</th><th class="c-asr">'+esc(t.thAsr)+'</th><th class="c-ref">'+esc(t.thRefs)+'</th></tr></thead><tbody>';
@@ -1049,8 +1044,8 @@ en:{openBtn:"Open",notesBtn:"Notes",notesTitle:"Notes",genPh:"General review not
 Object.keys(T2.ar).forEach(k=>{T.ar[k]=T2.ar[k];T.en[k]=T2.en[k]});
 const RKEY="ifrs-isa-recent-v1",PKEY="ifrs-isa-prog-v1",CKEY="ifrs-isa-custom-v1",SKEY="ifrs-isa-sheet-v1";
 let openPanel=false,notesPanel=false,formOpen=false,editingNote=null;
-function jget(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
-function jset(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){storFail()}}
+
+
 let RECENT=Array.isArray(pay().recent)?pay().recent:[];
 let PROG=new Set(pay().prog||[]);
 let CUSTOM=Array.isArray(pay().custom)?pay().custom:[];
@@ -1076,7 +1071,7 @@ let _genT=null;
 function saveGenSoon(){if(_genT)clearTimeout(_genT);_genT=setTimeout(function(){_genT=null;saveGen()},500)}
 function flushGen(){if(_genT){clearTimeout(_genT);_genT=null;saveGen()}}
 if(pay().sheet)grp=pay().sheet;
-function engEn(){const e=activeEng();return (e&&e.nameEn)||""}
+
 function engPanelHtml(){
  const t=T[lang],L=ENGS.list||[];
  if(engForm){
@@ -1158,7 +1153,7 @@ document.addEventListener('click',function(e){
 const T4={ar:{bkp:"نسخة احتياطية",rst:"استعادة من نسخة",bkpMade:"تم إنشاء النسخة: {n} مفتاح. احفظ الملف على Drive أو أي مكان آمن.",bkpFail:"تعذر إنشاء النسخة على المتصفح ده.",rstInvalid:"الملف ده مش نسخة احتياطية صالحة. لم يتغير أي شيء.",rstEmpty:"الملف مفيهوش أي بيانات من التطبيق. لم يتغير أي شيء.",rstSummary:"الملف فيه {e} ارتباط و{n} مفتاح، اتصدّر في {d}، وإصدار التطبيق {v}.",rstWarn:"الاستعادة هتستبدل اللي محفوظ على الجهاز ده. أي ارتباط أو ملاحظة أو علامة مش موجود في الملف هتضيع.",rstConfirm:"تأكيد الاستعادة",rstCancel:"إلغاء",rstDone:"تمت الاستعادة. أعد فتح التطبيق لو البيانات مش ظاهرة.",noneEng:"بدون ارتباطات"},
 en:{bkp:"Backup",rst:"Restore",bkpMade:"Backup created: {n} keys. Keep the file in Drive or somewhere safe.",bkpFail:"Could not create the backup in this browser.",rstInvalid:"That file is not a valid backup. Nothing was changed.",rstEmpty:"The file has no app data. Nothing was changed.",rstSummary:"This file has {e} and {n} keys, exported {d}, app version {v}.",rstWarn:"Restoring replaces what is saved on this device. Anything not in the file will be lost.",rstConfirm:"Confirm restore",rstCancel:"Cancel",rstDone:"Restored. Reopen the app if the data does not show.",noneEng:"no engagements"}};
 Object.keys(T4.ar).forEach(k=>{T.ar[k]=T4.ar[k];T.en[k]=T4.en[k]});
-const APPVER="v3.55 · 2026-12-27",BKPFMT="ifrs-isa-backup";
+const APPVER="v3.56 · 2026-12-28",BKPFMT="ifrs-isa-backup";
 let pendingBkp=null;
 function bkpKeys(){const out=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf("ifrs-isa-")===0)out.push(k)}}catch(e){}return out.sort()}
 function buildBackup(){const keys={},list=bkpKeys();list.forEach(function(k){keys[k]=localStorage.getItem(k)});
